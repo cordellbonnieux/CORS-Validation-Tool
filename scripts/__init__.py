@@ -1,4 +1,4 @@
-from .file_parser import FileParser
 from .fetch_log import FetchLog
+from .fetch_extractor import FetchExtractor
 
-__all__ = ["FileParser", "FetchLog"]
+__all__ = ["FetchExtractor", "FetchLog"]

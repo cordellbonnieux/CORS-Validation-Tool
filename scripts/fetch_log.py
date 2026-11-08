@@ -1,10 +1,14 @@
+from dataclasses import dataclass, field
+
+
+@dataclass
 class FetchLog:
-    def __init__(self) -> None:
-        file_name = ""
-        file_path = ""
-        line_number = -1
-        parent_function_name = ""
-        call_arguments = []
-        expected_props = []
-        response_message = ""
-        response_props = []
+    file_name: str = ""
+    file_path: str = ""
+    line_number: int = -1
+    parent_function_name: str = ""
+    call_arguments: list[str] = field(default_factory=list)
+    expected_props: list[str] = field(default_factory=list)
+    response_message: str = ""
+    response_props: list[str] = field(default_factory=list)
+    endpoint: str = ""
