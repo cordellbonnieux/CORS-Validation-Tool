@@ -455,9 +455,17 @@ class Evaluator:
     def __init__(self, project: Project):
         self.p = project
 
-    def value(self, n: Node, fi: FileInfo, scope: tuple, depth: int = 0) -> str:
+    def value(
+        self,
+        n: Node,
+        fi: FileInfo,
+        scope: tuple,
+        depth: int = 0,
+        unresolved: list[str] | None = None,
+    ) -> str:
         t = n.type
         if depth > 10:
+            self.record_unresolved(unresolved, txt(n))
             return self.hole(n)
         if t == "string":
             return txt(n)[1:-1]
@@ -469,45 +477,70 @@ class Evaluator:
                 s, e = sub.start_byte - n.start_byte, sub.end_byte - n.start_byte
                 out.append(body[pos:s].decode("utf8", "replace"))
                 inner = sub.named_children
-                out.append(self.value(inner[0], fi, scope, depth + 1) if inner else "")
+                out.append(self.value(inner[0], fi, scope, depth + 1, unresolved) if inner else "")
                 pos = e
             out.append(body[pos:-1].decode("utf8", "replace"))
             return "".join(out)
         if t in WRAPPERS and n.named_children:
-            return self.value(n.named_children[0], fi, scope, depth)
+            return self.value(n.named_children[0], fi, scope, depth, unresolved)
         if t == "binary_expression":
             op, l, r = txt(n.child_by_field_name("operator")), n.child_by_field_name("left"), n.child_by_field_name("right")
             if op == "+":
-                return self.value(l, fi, scope, depth + 1) + self.value(r, fi, scope, depth + 1)
+                return (
+                    self.value(l, fi, scope, depth + 1, unresolved)
+                    + self.value(r, fi, scope, depth + 1, unresolved)
+                )
             if op in ("||", "??"):                       # env value if known, else the default
-                lv = self.value(l, fi, scope, depth + 1)
+                left_unresolved: list[str] = []
+                lv = self.value(l, fi, scope, depth + 1, left_unresolved)
                 if "${" not in lv:
+                    self.record_unresolved(unresolved, *left_unresolved)
                     return lv
-                rv = self.value(r, fi, scope, depth + 1)
-                return lv if "${" in rv else rv
+                right_unresolved: list[str] = []
+                rv = self.value(r, fi, scope, depth + 1, right_unresolved)
+                if "${" in rv:
+                    self.record_unresolved(unresolved, *left_unresolved)
+                    return lv
+                self.record_unresolved(unresolved, *right_unresolved)
+                return rv
         elif t == "new_expression":
             ctor, args = txt(n.child_by_field_name("constructor")), arg_nodes(n)
             if ctor in ("URL", "Request") and args:
-                first = self.value(args[0], fi, scope, depth + 1)
+                first = self.value(args[0], fi, scope, depth + 1, unresolved)
                 if ctor == "URL" and len(args) > 1 and not re.match(r"^[a-zA-Z][\w+.-]*:", first):
-                    base = self.value(args[1], fi, scope, depth + 1)
+                    base = self.value(args[1], fi, scope, depth + 1, unresolved)
                     origin = re.match(r"^[a-zA-Z][\w+.-]*://[^/]+", base)
                     if first.startswith("/") and origin:
                         return origin.group(0) + first
                     return base.rstrip("/") + "/" + first.lstrip("/")
                 return first
         elif t in ("member_expression", "subscript_expression"):
-            r = self.member(n, fi, scope, depth)
+            r = self.member(n, fi, scope, depth, unresolved)
             if r is not None:
                 return r
         elif t == "identifier":
             found = self.p.find_const(fi, scope, txt(n))
             if found:
                 v, f2, s2 = found
-                return v if isinstance(v, str) else self.value(v, f2, s2, depth + 1)
+                if isinstance(v, str):
+                    return v
+                nested_unresolved: list[str] = []
+                result = self.value(v, f2, s2, depth + 1, nested_unresolved)
+                if nested_unresolved:
+                    self.record_unresolved(unresolved, txt(n))
+                    return self.hole(n)
+                return result
+        self.record_unresolved(unresolved, txt(n))
         return self.hole(n)
 
-    def member(self, n: Node, fi: FileInfo, scope: tuple, depth: int) -> str | None:
+    def member(
+        self,
+        n: Node,
+        fi: FileInfo,
+        scope: tuple,
+        depth: int,
+        unresolved: list[str] | None = None,
+    ) -> str | None:
         obj = n.child_by_field_name("object")
         if n.type == "member_expression":
             prop = txt(n.child_by_field_name("property"))
@@ -517,6 +550,8 @@ class Evaluator:
                 return None
         if txt(obj) in ENV_ROOTS:
             env = self.p.env.get(prop)
+            if env is None:
+                self.record_unresolved(unresolved, prop)
             return env if env is not None else "${" + txt(obj) + "." + prop + "}"
         if obj.type != "identifier":
             return None
@@ -525,7 +560,9 @@ class Evaluator:
             for f2, local in self.p.follow_export(b.target, prop):
                 v = self.p.files[f2].consts.get(((), local))
                 if v is not None:
-                    return v if isinstance(v, str) else self.value(v, self.p.files[f2], (), depth + 1)
+                    return v if isinstance(v, str) else self.value(
+                        v, self.p.files[f2], (), depth + 1, unresolved
+                    )
             return None
         found = self.p.find_const(fi, scope, txt(obj))                # config.baseUrl
         if found and not isinstance(found[0], str):
@@ -534,8 +571,17 @@ class Evaluator:
             if v.type == "object":
                 for pair in v.named_children:
                     if pair.type == "pair" and key_text(pair) == prop:
-                        return self.value(pair.child_by_field_name("value"), f2, s2, depth + 1)
+                        return self.value(
+                            pair.child_by_field_name("value"), f2, s2, depth + 1, unresolved
+                        )
         return None
+
+    @staticmethod
+    def record_unresolved(unresolved: list[str] | None, *names: str) -> None:
+        if unresolved is not None:
+            for name in names:
+                if name and name not in unresolved:
+                    unresolved.append(name)
 
     @staticmethod
     def hole(n: Node) -> str:
@@ -652,13 +698,20 @@ class FetchExtractor:
                 name = self.qual_of.get(s.owner, "<module>")
                 if name == "<module>" and s.anon:
                     name = "<anonymous>"
+                call_arguments = [collapse(txt(a)) for a in args]
+                unresolved_parameters: list[str] = []
+                if args:
+                    call_arguments[0] = self.ev.value(
+                        args[0], fi, s.scope, unresolved=unresolved_parameters
+                    )
                 out.append(FetchLog(
                     file_name=Path(fi.path).name,
                     file_path=fi.path,
                     line_number=s.node.start_point[0] + 1,
                     parent_function_name=name,
-                    endpoint=self.ev.value(args[0], fi, s.scope) if args else "",
-                    call_arguments=[collapse(txt(a)) for a in args],
+                    endpoint=call_arguments[0] if call_arguments else "",
+                    call_arguments=call_arguments,
+                    unresolved_parameters=unresolved_parameters,
                 ))
         return sorted(out, key=lambda r: (r.file_path, r.line_number))
 

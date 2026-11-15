@@ -12,3 +12,4 @@ class FetchLog:
     response_message: str = ""
     response_props: list[str] = field(default_factory=list)
     endpoint: str = ""
+    unresolved_parameters: list[str] = field(default_factory=list)

@@ -14,6 +14,8 @@ def main() -> None:
     logs = FetchExtractor(args.directory).extract()
     print(json.dumps([asdict(log) for log in logs], indent=2))
 
+    # TODO prompt user for parameters
+
     # TODO Make fetch calls
 
     # TODO Determine CORS outcome
