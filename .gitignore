@@ -1,1 +1,3 @@
 *.Identifier
+.venv/
+__pycache__/
