@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CORS test bed</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: 0.3rem 0.8rem; border-bottom: 1px solid #ddd; text-align: left; }
+    tr.match td:nth-child(4) { color: green; }
+    tr.mismatch td:nth-child(4) { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>CORS test bed</h1>
+  <p>This page's origin: <code id="origin"></code></p>
+  <p>Each row is one <code>fetch()</code> call. "Outcome" is the number in CORS_outcomes.pdf.
+     Open DevTools (Console and Network tabs) to see the browser's own CORS errors.</p>
+  <table>
+    <thead>
+      <tr><th>Case</th><th>Outcome</th><th>Expected</th><th>Got</th><th>Error message</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <!-- Not type="module": module scripts don't load when the page is opened from disk. -->
+  <script src="app.js"></script>
+</body>
+</html>
