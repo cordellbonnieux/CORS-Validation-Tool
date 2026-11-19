@@ -1,7 +1,7 @@
 import json
 from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 
 PAGE_ORIGIN = "http://localhost:8000"
 OTHER_ORIGIN = "http://localhost:9001"
@@ -116,19 +116,24 @@ class PageHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def start_servers():
+    servers = [
+        ThreadingHTTPServer(("localhost", 8000), PageHandler),
+        ThreadingHTTPServer(("localhost", 9000), ApiHandler),
+        ThreadingHTTPServer(("localhost", 9001), OtherHandler),
+    ]
+    for server in servers:
+        Thread(target=server.serve_forever, daemon=True).start()
+    return servers
+
+
 def main():
-    page = ThreadingHTTPServer(("localhost", 8000), PageHandler)
-    other = ThreadingHTTPServer(("localhost", 9001), OtherHandler)
-    api = ThreadingHTTPServer(("localhost", 9000), ApiHandler)
-
-    Thread(target=page.serve_forever, daemon=True).start()
-    Thread(target=other.serve_forever, daemon=True).start()
-
+    start_servers()
     print("Open http://localhost:8000 (not 127.0.0.1, which is a different origin).")
     print("API: http://localhost:9000   Redirect target: http://localhost:9001")
     print("Press Ctrl+C to stop.\n", flush=True)
     try:
-        api.serve_forever()
+        Event().wait()
     except KeyboardInterrupt:
         pass
 

@@ -1,0 +1,161 @@
+{
+  "browser": "Chrome 157.0.8103.79",
+  "results": [
+    {
+      "name": "getOk",
+      "origin": "http://localhost:8000",
+      "outcome": "pass",
+      "got": "works"
+    },
+    {
+      "name": "getPreflightOk",
+      "origin": "http://localhost:8000",
+      "outcome": "pass",
+      "got": "works"
+    },
+    {
+      "name": "getExposedHeader",
+      "origin": "http://localhost:8000",
+      "outcome": "pass",
+      "got": "works"
+    },
+    {
+      "name": "getCredsOk",
+      "origin": "http://localhost:8000",
+      "outcome": "pass",
+      "got": "works"
+    },
+    {
+      "name": "getRedirectOk",
+      "origin": "http://localhost:8000",
+      "outcome": "pass",
+      "got": "works"
+    },
+    {
+      "name": "getNoCors",
+      "origin": "http://localhost:8000",
+      "outcome": "1",
+      "got": "opaque"
+    },
+    {
+      "name": "getNoOrigin",
+      "origin": "http://localhost:8000",
+      "outcome": "2",
+      "got": "TypeError"
+    },
+    {
+      "name": "getWrongOrigin",
+      "origin": "http://localhost:8000",
+      "outcome": "2",
+      "got": "TypeError"
+    },
+    {
+      "name": "getBadPreflight",
+      "origin": "http://localhost:8000",
+      "outcome": "3",
+      "got": "TypeError"
+    },
+    {
+      "name": "getHiddenHeader",
+      "origin": "http://localhost:8000",
+      "outcome": "4",
+      "got": "header null"
+    },
+    {
+      "name": "getCredsWildcard",
+      "origin": "http://localhost:8000",
+      "outcome": "5",
+      "got": "TypeError"
+    },
+    {
+      "name": "getCredsNoFlag",
+      "origin": "http://localhost:8000",
+      "outcome": "5",
+      "got": "TypeError"
+    },
+    {
+      "name": "getRedirect",
+      "origin": "http://localhost:8000",
+      "outcome": "6",
+      "got": "TypeError"
+    },
+    {
+      "name": "getOk",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getPreflightOk",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getExposedHeader",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getCredsOk",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getRedirectOk",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getNoCors",
+      "origin": "null",
+      "outcome": "7",
+      "got": "opaque"
+    },
+    {
+      "name": "getNoOrigin",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getWrongOrigin",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getBadPreflight",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getHiddenHeader",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getCredsWildcard",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getCredsNoFlag",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    },
+    {
+      "name": "getRedirect",
+      "origin": "null",
+      "outcome": "7",
+      "got": "TypeError"
+    }
+  ]
+}
