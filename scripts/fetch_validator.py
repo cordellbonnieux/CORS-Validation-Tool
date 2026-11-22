@@ -9,6 +9,72 @@ class Finding:
     msg: str
 
 class FetchValidator:
+    OUTCOMES = {
+        "pass": ("Pass", "No CORS block was detected."),
+        "1": ("1 - Improper Client Configuration", "The request used no-cors and returned an opaque response."),
+        "2": ("2 - Origin Not Allowed by Server", "The server did not allow the application's origin."),
+        "3": ("3 - Preflight Failure", "The server's OPTIONS preflight did not permit the actual request."),
+        "4": ("4 - Restricted Response Headers", "The response succeeded, but a response header was not exposed."),
+        "5": ("5 - Credential Mismatch", "The credential policy conflicted between the client and server."),
+        "6": ("6 - Multi-Origin Redirection Failure", "The redirect chain was not permitted across origins."),
+        "7": ("7 - Local file:// (null) Origin", "The request originated from a null/local-file origin."),
+    }
+
+    def classify_cors_outcome(self, result: FetchResult) -> tuple[str, str, str]:
+        if not result.completed:
+            if result.error_name == "CorsPreflightFailure":
+                title, description = self.OUTCOMES["3"]
+                return "3", title, description
+            if "null" in result.origin.lower() or result.origin.startswith("file:"):
+                title, description = self.OUTCOMES["7"]
+                return "7", title, description
+
+        if result.status in {301, 302, 303, 307, 308} and "location" in result.headers:
+            title, description = self.OUTCOMES["6"]
+            return "6", title, description
+
+        if result.mode == "no-cors":
+            title, description = self.OUTCOMES["1"]
+            return "1", title, description
+
+        if result.credentials == "include":
+            allowed_credentials = result.headers.get("access-control-allow-credentials")
+            allowed_origin = result.headers.get("access-control-allow-origin")
+            if allowed_credentials != "true" or allowed_origin == "*":
+                title, description = self.OUTCOMES["5"]
+                return "5", title, description
+
+        findings = self.validate_cors(result) if (
+            result.completed
+            and get_origin(result.requested_url) != result.origin
+        ) else []
+        codes = {finding.code for finding in findings}
+
+        if "cors_origin_missing" in codes or "cors_origin_mismatch" in codes:
+            title, description = self.OUTCOMES["2"]
+            return "2", title, description
+
+        cross_origin_headers = {
+            name for name in result.headers
+            if name not in {"access-control-allow-origin", "access-control-allow-credentials",
+                            "access-control-expose-headers"}
+        }
+        exposed_headers = {
+            name.strip().lower()
+            for name in result.headers.get("access-control-expose-headers", "").split(",")
+            if name.strip()
+        }
+        hidden_headers = [
+            name for name in cross_origin_headers
+            if name.startswith("x-") and name not in exposed_headers
+        ]
+        if get_origin(result.requested_url) != result.origin and hidden_headers:
+            title, description = self.OUTCOMES["4"]
+            return "4", title, description
+
+        title, description = self.OUTCOMES["pass"]
+        return "pass", title, description
+
     def validate(self, result: FetchResult, expected_props: list[str] = None) -> list[Finding]: 
         findings = []
 

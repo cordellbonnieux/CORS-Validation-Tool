@@ -25,6 +25,9 @@ class FetchResult:
     mode: str
     credentials: str
     requested_headers: dict[str, str] = field(default_factory=dict)
+    preflight_completed: bool = True
+    preflight_status: int = None
+    preflight_headers: dict[str, str] = field(default_factory=dict)
     completed: bool = False
     status: int = None
     headers: dict[str, str] = field(default_factory=dict)
@@ -102,6 +105,47 @@ class FetchCaller:
                 conn_headers = headers.copy()
                 if cross_origin or method not in {"GET", "HEAD"}:
                     conn_headers["origin"] = self.origin
+
+                unsafe_method = method not in {"GET", "HEAD"}
+                unsafe_headers = any(
+                    name not in {"accept", "accept-language", "content-language", "content-type"}
+                    or (name == "content-type" and value.lower().split(";", 1)[0].strip()
+                        not in {"application/x-www-form-urlencoded", "multipart/form-data", "text/plain"})
+                    for name, value in headers.items()
+                )
+                if cross_origin and (unsafe_method or unsafe_headers):
+                    preflight_headers = {
+                        "origin": self.origin,
+                        "access-control-request-method": method,
+                    }
+                    if headers:
+                        preflight_headers["access-control-request-headers"] = ", ".join(headers)
+
+                    response = client.request("OPTIONS", url, headers=preflight_headers)
+                    result.preflight_completed = response.status_code in {200, 204}
+                    result.preflight_status = response.status_code
+                    result.preflight_headers = dict(response.headers)
+
+                    allowed_methods = result.preflight_headers.get(
+                        "access-control-allow-methods", ""
+                    ).upper()
+                    allowed_headers_value = result.preflight_headers.get(
+                        "access-control-allow-headers", ""
+                    )
+                    allowed_headers = {
+                        name.strip().lower()
+                        for name in allowed_headers_value.split(",")
+                        if name.strip()
+                    }
+                    method_allowed = "*" in allowed_methods or method in allowed_methods
+                    headers_allowed = "*" in allowed_headers or all(
+                        name in allowed_headers for name in headers
+                    )
+
+                    if not result.preflight_completed or not method_allowed or not headers_allowed:
+                        result.error_name = "CorsPreflightFailure"
+                        result.error_message = "The cross-origin preflight response did not permit the request."
+                        return result
 
                 response = client.request(method, url, headers=conn_headers, content=body)
             result.completed = True
