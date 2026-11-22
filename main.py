@@ -1,8 +1,9 @@
 import argparse
 import json
 from dataclasses import asdict
+from pathlib import Path
 
-from scripts import FetchExtractor, FetchCaller, FetchValidator
+from scripts import FetchExtractor, FetchCaller, FetchValidator, cors_outcome
 
 def main() -> None:
     # WIP Extract Fetch Calls
@@ -13,6 +14,7 @@ def main() -> None:
     parser.add_argument("--page-url", help="HTTP(S) page URL - application's origin")
     parser.add_argument("--url", help="Endpoint override for unresolved endpoint expressions")
     parser.add_argument("--options-file", help="JSON file containing the selected request's fetch options")
+    parser.add_argument("--out", help="Write the report to this file instead of printing it")
     args = parser.parse_args()
 
     logs = FetchExtractor(args.directory).extract()
@@ -63,22 +65,28 @@ def main() -> None:
         parser.error(str(error))
 
     findings = validator.validate(result, expected_props=None)
+    outcome, fault = cors_outcome(findings)
     report = {
+        "outcome": outcome,
+        "fault": fault,
         "source": asdict(log),
         "execution": asdict(result),
         "findings": [asdict(finding) for finding in findings],
         "property_validation": "not_checked"
     }
 
-    print(json.dumps(report, indent=2))
+    output = json.dumps(report, indent=2) + "\n"
+    if args.out:
+        Path(args.out).write_text(output)
+        print(f"Wrote the report to {args.out}")
+    else:
+        print(output, end="")
 
     # TODO prompt user for parameters - I left these because I assume you're expecting a more interactive approach - the above simply lists missing arguments
 
     # TODO Make fetch calls
 
     # TODO Determine CORS outcome
-
-    # TODO Produce Output File
 
 
 if __name__ == "__main__":
