@@ -9,7 +9,6 @@ For JavaScript (JS) and Typescript (TS) applications, fetch() requests can fail 
 From the project directory, create a virtual environment and install the Python dependencies:
 
 ```bash
-cd /home/cordell/sfu/cmpt479/static_fetch_validation_tool
 python3 -m venv .venv
 .venv/bin/python -m pip install networkx httpx python-dotenv tree-sitter \
   tree-sitter-javascript tree-sitter-typescript
