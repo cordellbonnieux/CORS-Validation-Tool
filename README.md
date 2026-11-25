@@ -104,6 +104,16 @@ The options file must contain a JSON object, for example `options.json`:
 {"headers": {"X-Token": "abc"}}
 ```
 
+## Save the report
+
+Add `--out` to either mode to also save the JSON report to a file:
+
+```bash
+.venv/bin/python checkCORS.py testbed/app \
+  --page-url http://localhost:8000 \
+  --out report.json
+```
+
 ## Try the test application
 
 Start the bundled test servers in one terminal:
