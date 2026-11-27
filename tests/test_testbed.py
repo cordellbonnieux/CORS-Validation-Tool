@@ -21,8 +21,6 @@ OPTIONS = {
     "getCredsNoFlag": {"credentials": "include"},
 }
 
-KNOWN_GAPS = {"getPreflightOk", "getRedirectOk"}
-
 
 class TestbedTests(unittest.TestCase):
     @classmethod
@@ -48,10 +46,7 @@ class TestbedTests(unittest.TestCase):
             with self.subTest(name), redirect_stdout(io.StringIO()):
                 result = caller.call(log.endpoint, OPTIONS.get(name, {}))
                 outcome = validator.classify_cors_outcome(result)[0]
-                if name in KNOWN_GAPS:
-                    self.assertNotEqual(outcome, expected[name], f"{name} now matches Chrome. Remove it from KNOWN_GAPS.")
-                else:
-                    self.assertEqual(outcome, expected[name])
+                self.assertEqual(outcome, expected[name])
 
 
 if __name__ == "__main__":
