@@ -8,8 +8,15 @@ import argparse
 import json
 import re
 from dataclasses import asdict
+from pathlib import Path
 
 from scripts import FetchExtractor, FetchCaller, FetchValidator
+
+
+def save_report(report, path):
+    if path:
+        Path(path).write_text(json.dumps(report, indent=2) + "\n")
+        print(f"Saved the report to {path}")
 
 
 # Interactive mode replaces values that the static extractor could not determine,
@@ -108,6 +115,7 @@ def main() -> None:
     parser.add_argument("--page-url", help="HTTP(S) page URL - application's origin")
     parser.add_argument("--url", help="Endpoint override for unresolved endpoint expressions")
     parser.add_argument("--options-file", help="JSON file containing the selected request's fetch options")
+    parser.add_argument("--out", help="Also save the JSON report to this file")
     args = parser.parse_args()
 
     # Static analysis first discovers fetch calls and the values it can resolve.
@@ -124,6 +132,7 @@ def main() -> None:
         if page_url.startswith("file:"):
             cors_outcome = print_null_origin_outcome()
             print(json.dumps({"cors_outcome": cors_outcome}, indent=2))
+            save_report({"cors_outcome": cors_outcome}, args.out)
             return
 
         validator = FetchValidator()
@@ -132,6 +141,7 @@ def main() -> None:
         except ValueError as error:
             parser.error(str(error))
 
+        reports = []
         for log in logs:
             print("Parsing fetch call:")
             print("file: ", log.file_path)
@@ -165,7 +175,9 @@ def main() -> None:
                 "property_validation": "checked" if expected_props is not None else "not_checked",
             }
             print(json.dumps(report, indent=2))
+            reports.append(report)
 
+        save_report(reports, args.out)
         return
 
     # Targeted mode: require a source location and application origin, then
@@ -178,6 +190,7 @@ def main() -> None:
     if args.page_url.startswith("file:"):
         cors_outcome = print_null_origin_outcome()
         print(json.dumps({"cors_outcome": cors_outcome}, indent=2))
+        save_report({"cors_outcome": cors_outcome}, args.out)
         return
 
     selected = [log for log in logs if log.file_path == args.file.replace("\\", "/") and log.line_number == args.line]
@@ -227,6 +240,7 @@ def main() -> None:
     }
 
     print(json.dumps(report, indent=2))
+    save_report(report, args.out)
 
 if __name__ == "__main__":
     main()
