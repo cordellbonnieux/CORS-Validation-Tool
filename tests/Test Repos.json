@@ -1,0 +1,781 @@
+{
+  "seed": 20261122,
+  "repositories": [
+    {
+      "repository": "firecrawl/open-lovable",
+      "url": "https://github.com/firecrawl/open-lovable",
+      "band": "tiny",
+      "ssh_url": "git@github.com:firecrawl/open-lovable.git",
+      "clone_ssh": "git clone git@github.com:firecrawl/open-lovable.git",
+      "fetch_examples": [
+        {
+          "file": "app/api/apply-ai-code-stream/route.ts",
+          "line": 461,
+          "code": "const installResponse = await fetch(apiUrl, {"
+        },
+        {
+          "file": "app/api/apply-ai-code/route.ts",
+          "line": 729,
+          "code": "const autoCompleteResponse = await fetch("
+        },
+        {
+          "file": "app/api/extract-brand-styles/route.ts",
+          "line": 22,
+          "code": "const firecrawlResponse = await fetch('https://api.firecrawl.dev/v2/scrape', {"
+        },
+        {
+          "file": "app/api/generate-ai-code-stream/route.ts",
+          "line": 202,
+          "code": "const intentResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/analyze-edit-intent`, {"
+        },
+        {
+          "file": "app/api/generate-ai-code-stream/route.ts",
+          "line": 333,
+          "code": "const filesResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/get-sandbox-files`, {"
+        },
+        {
+          "file": "app/api/generate-ai-code-stream/route.ts",
+          "line": 347,
+          "code": "const intentResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/analyze-edit-intent`, {"
+        },
+        {
+          "file": "app/api/generate-ai-code-stream/route.ts",
+          "line": 976,
+          "code": "const filesResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/get-sandbox-files`, {"
+        },
+        {
+          "file": "app/api/generate-ai-code-stream/route.ts",
+          "line": 1021,
+          "code": "const intentResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/analyze-edit-intent`, {"
+        },
+        {
+          "file": "app/api/scrape-url-enhanced/route.ts",
+          "line": 38,
+          "code": "const firecrawlResponse = await fetch('https://api.firecrawl.dev/v1/scrape', {"
+        },
+        {
+          "file": "app/api/search/route.ts",
+          "line": 12,
+          "code": "const searchResponse = await fetch('https://api.firecrawl.dev/v1/search', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 250,
+          "code": "await fetch('/api/conversation-state', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 431,
+          "code": "const response = await fetch('/api/install-packages', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 494,
+          "code": "const response = await fetch('/api/sandbox-status');"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 548,
+          "code": "const response = await fetch('/api/create-ai-sandbox-v2', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 645,
+          "code": "const response = await fetch('/api/apply-ai-code-stream', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 1073,
+          "code": "const response = await fetch('/api/get-sandbox-files', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 1798,
+          "code": "const response = await fetch('/api/generate-ai-code-stream', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 2163,
+          "code": "const response = await fetch('/api/create-zip', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 2599,
+          "code": "const response = await fetch('/api/scrape-screenshot', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 2718,
+          "code": "const extractResponse = await fetch('/api/extract-brand-styles', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 2764,
+          "code": "const scrapeResponse = await fetch('/api/scrape-url-enhanced', {"
+        },
+        {
+          "file": "app/generation/page.tsx",
+          "line": 3017,
+          "code": "const aiResponse = await fetch('/api/generate-ai-code-stream', {"
+        },
+        {
+          "file": "app/page.tsx",
+          "line": 201,
+          "code": "const response = await fetch('/api/search', {"
+        },
+        {
+          "file": "components/app/(home)/sections/ai-readiness/ControlPanel.tsx",
+          "line": 788,
+          "code": "const response = await fetch('/api/ai-analysis', {"
+        },
+        {
+          "file": "components/shared/image/getImageSrc.ts",
+          "line": 28,
+          "code": "promise = fetch(avifData)"
+        },
+        {
+          "file": "lib/build-validator.ts",
+          "line": 18,
+          "code": "const response = await fetch(sandboxUrl, {"
+        },
+        {
+          "file": "lib/morph-fast-apply.ts",
+          "line": 44,
+          "code": "const res = await fetch('https://api.morphllm.com/v1/chat/completions', {"
+        }
+      ],
+      "fetch_example_count": 27,
+      "language": "TypeScript",
+      "github_size_kb": 718,
+      "license": "MIT",
+      "commit": "806b8072f28afea11fa2b028cac1449eff74c511",
+      "source_url": "https://codeload.github.com/firecrawl/open-lovable/zip/806b8072f28afea11fa2b028cac1449eff74c511",
+      "archive_sha256": "0fd271a72e91eafd53e3de8cdc02d770dd2987d533a7c19c696f7c95a74c0cb0",
+      "archive_bytes": 879911,
+      "source_files": 336,
+      "directory": "repositories\\firecrawl__open-lovable",
+      "description": "\ud83d\udd25 Clone and recreate any website as a modern React app in seconds",
+      "run_scripts": {
+        "dev": "next dev --turbopack",
+        "start": "next start"
+      },
+      "engines": null,
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "app/api/apply-ai-code-stream/route.ts",
+        "line": 461,
+        "code": "const installResponse = await fetch(apiUrl, {"
+      },
+      "fetch_source_url": "https://github.com/firecrawl/open-lovable/blob/806b8072f28afea11fa2b028cac1449eff74c511/app/api/apply-ai-code-stream/route.ts#L461"
+    },
+    {
+      "repository": "groq/groq-appgen",
+      "url": "https://github.com/groq/groq-appgen",
+      "band": "tiny",
+      "ssh_url": "git@github.com:groq/groq-appgen.git",
+      "clone_ssh": "git clone git@github.com:groq/groq-appgen.git",
+      "fetch_examples": [
+        {
+          "file": "src/app/api/report/route.ts",
+          "line": 36,
+          "code": "await fetch(slackWebhookUrl, {"
+        },
+        {
+          "file": "src/app/apps/[sessionId]/[version]/page.tsx",
+          "line": 33,
+          "code": "const response = await fetch("
+        },
+        {
+          "file": "src/app/block/page.tsx",
+          "line": 15,
+          "code": "const response = await fetch("
+        },
+        {
+          "file": "src/app/components/gallery-listing.tsx",
+          "line": 30,
+          "code": "const response = await fetch(url);"
+        },
+        {
+          "file": "src/app/components/remove-button.tsx",
+          "line": 31,
+          "code": "const response = await fetch(`/api/apps/${sessionId}/${version}/remove`, {"
+        },
+        {
+          "file": "src/app/components/report-button.tsx",
+          "line": 18,
+          "code": "const response = await fetch(\"/api/report\", {"
+        },
+        {
+          "file": "src/app/components/studio-view.tsx",
+          "line": 74,
+          "code": "const response = await fetch(`/api/apps/${source}`);"
+        },
+        {
+          "file": "src/app/components/upvote-button.tsx",
+          "line": 22,
+          "code": "const response = await fetch(`/api/apps/${sessionId}/${version}/upvote`, {"
+        },
+        {
+          "file": "src/app/components/upvote-button.tsx",
+          "line": 49,
+          "code": "const response = await fetch(`/api/apps/${sessionId}/${version}/upvote`, {"
+        },
+        {
+          "file": "src/components/MicrophoneButton.tsx",
+          "line": 34,
+          "code": "const response = await fetch(\"/api/transcribe\", {"
+        },
+        {
+          "file": "src/components/share-button.tsx",
+          "line": 44,
+          "code": "const response = await fetch(`/api/apps/${sessionId}/${version}`, {"
+        },
+        {
+          "file": "src/components/share-button.tsx",
+          "line": 67,
+          "code": "const response = await fetch(\"/api/suggest\", {"
+        },
+        {
+          "file": "src/providers/studio-provider.tsx",
+          "line": 85,
+          "code": "const response = await fetch(\"/api/generate\", {"
+        },
+        {
+          "file": "src/providers/studio-provider.tsx",
+          "line": 221,
+          "code": "const response = await fetch(\"/api/generate\", {"
+        }
+      ],
+      "fetch_example_count": 14,
+      "language": "TypeScript",
+      "github_size_kb": 735,
+      "license": "MIT",
+      "commit": "3b1c1e7fd975fb395a9c9f46a299d420c07d6ef2",
+      "source_url": "https://codeload.github.com/groq/groq-appgen/zip/3b1c1e7fd975fb395a9c9f46a299d420c07d6ef2",
+      "archive_sha256": "2f09844cdbb46afa221197291a51b0fbd803ac1b2b0316bb923dd0c0b510693a",
+      "archive_bytes": 305665,
+      "source_files": 84,
+      "directory": "repositories\\groq__groq-appgen",
+      "description": "Project showcasing Llama 3.3 70B HTML codegen abilities",
+      "run_scripts": {
+        "dev": "next dev",
+        "start": "next start"
+      },
+      "engines": null,
+      "package_manager": "pnpm@10.6.5+sha512.cdf928fca20832cd59ec53826492b7dc25dc524d4370b6b4adbf65803d32efaa6c1c88147c0ae4e8d579a6c9eec715757b50d4fa35eea179d868eada4ed043af",
+      "fetch_evidence": {
+        "file": "src/app/apps/[sessionId]/[version]/page.tsx",
+        "line": 33,
+        "code": "const response = await fetch("
+      },
+      "fetch_source_url": "https://github.com/groq/groq-appgen/blob/3b1c1e7fd975fb395a9c9f46a299d420c07d6ef2/src/app/apps/%5BsessionId%5D/%5Bversion%5D/page.tsx#L33"
+    },
+    {
+      "repository": "winfunc/opcode",
+      "url": "https://github.com/winfunc/opcode",
+      "band": "small",
+      "ssh_url": "git@github.com:winfunc/opcode.git",
+      "clone_ssh": "git clone git@github.com:winfunc/opcode.git",
+      "fetch_examples": [
+        {
+          "file": "src/lib/apiAdapter.ts",
+          "line": 107,
+          "code": "const response = await fetch(url.toString(), {"
+        }
+      ],
+      "fetch_example_count": 1,
+      "language": "TypeScript",
+      "github_size_kb": 3349,
+      "license": "AGPL-3.0",
+      "commit": "c24004d3bbc910bd30b49d402daec254dac26ab2",
+      "source_url": "https://codeload.github.com/winfunc/opcode/zip/c24004d3bbc910bd30b49d402daec254dac26ab2",
+      "archive_sha256": "427a801f16ba61120131f3dc8173648c9c10c303003a96385b3210d6dd57124a",
+      "archive_bytes": 1995242,
+      "source_files": 238,
+      "directory": "repositories\\winfunc__opcode",
+      "description": "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage interactive Claude Code sessions, run secure background agents, and more.",
+      "run_scripts": {
+        "dev": "vite"
+      },
+      "engines": null,
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "src/lib/apiAdapter.ts",
+        "line": 107,
+        "code": "const response = await fetch(url.toString(), {"
+      },
+      "fetch_source_url": "https://github.com/winfunc/opcode/blob/c24004d3bbc910bd30b49d402daec254dac26ab2/src/lib/apiAdapter.ts#L107"
+    },
+    {
+      "repository": "a16z-infra/companion-app",
+      "url": "https://github.com/a16z-infra/companion-app",
+      "band": "small",
+      "ssh_url": "git@github.com:a16z-infra/companion-app.git",
+      "clone_ssh": "git clone git@github.com:a16z-infra/companion-app.git",
+      "fetch_examples": [
+        {
+          "file": "src/app/api/steamship/route.ts",
+          "line": 91,
+          "code": "const response = await fetch(agentUrl, {"
+        },
+        {
+          "file": "src/app/api/text/route.ts",
+          "line": 75,
+          "code": "const response = await fetch(`${serverUrl}/api/${companionModel}`, {"
+        },
+        {
+          "file": "src/components/TextToImgModal.tsx",
+          "line": 21,
+          "code": "const response = await fetch(\"/api/txt2img\", {"
+        }
+      ],
+      "fetch_example_count": 3,
+      "language": "TypeScript",
+      "github_size_kb": 4917,
+      "license": "MIT",
+      "commit": "a50c9371816440196049cca0eba9b1373341600e",
+      "source_url": "https://codeload.github.com/a16z-infra/companion-app/zip/a50c9371816440196049cca0eba9b1373341600e",
+      "archive_sha256": "cfa38e4c085a55216d7e7c9dee7c6e68109e6576bb9bb029a342155360586d3e",
+      "archive_bytes": 4895062,
+      "source_files": 55,
+      "directory": "repositories\\a16z-infra__companion-app",
+      "description": "AI companions with memory: a lightweight stack to create and host your own AI companions",
+      "run_scripts": {
+        "dev": "next dev",
+        "start": "next start"
+      },
+      "engines": null,
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "src/components/TextToImgModal.tsx",
+        "line": 21,
+        "code": "const response = await fetch(\"/api/txt2img\", {"
+      },
+      "fetch_source_url": "https://github.com/a16z-infra/companion-app/blob/a50c9371816440196049cca0eba9b1373341600e/src/components/TextToImgModal.tsx#L21"
+    },
+    {
+      "repository": "spliit-app/spliit",
+      "url": "https://github.com/spliit-app/spliit",
+      "band": "small",
+      "ssh_url": "git@github.com:spliit-app/spliit.git",
+      "clone_ssh": "git clone git@github.com:spliit-app/spliit.git",
+      "fetch_examples": [
+        {
+          "file": "public/sw.js",
+          "line": 72,
+          "code": "const response = await fetch(request)"
+        },
+        {
+          "file": "public/sw.js",
+          "line": 81,
+          "code": "const network = fetch(request)"
+        },
+        {
+          "file": "public/sw.js",
+          "line": 94,
+          "code": "const response = await fetch(request)"
+        },
+        {
+          "file": "src/components/share-qr-code-dialog.tsx",
+          "line": 31,
+          "code": "const response = await fetch('/logo/192x192.png')"
+        },
+        {
+          "file": "src/lib/hooks.ts",
+          "line": 79,
+          "code": "fetch(url).then(async (res) => {"
+        }
+      ],
+      "fetch_example_count": 5,
+      "language": "TypeScript",
+      "github_size_kb": 4885,
+      "license": "MIT",
+      "commit": "f293974bb3f0da063c1ced76a4abeb48eddee1e3",
+      "source_url": "https://codeload.github.com/spliit-app/spliit/zip/f293974bb3f0da063c1ced76a4abeb48eddee1e3",
+      "archive_sha256": "0459b1d413241d67ff312e9a444120f4ab282293e74f17fd542f7f7981c0d333",
+      "archive_bytes": 1052973,
+      "source_files": 379,
+      "directory": "repositories\\spliit-app__spliit",
+      "description": "Free and Open Source Alternative to Splitwise. Share expenses with your friends and family.",
+      "run_scripts": {
+        "dev": "next dev",
+        "start": "next start"
+      },
+      "engines": {
+        "node": ">=24",
+        "npm": ">=11"
+      },
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "src/lib/hooks.ts",
+        "line": 79,
+        "code": "fetch(url).then(async (res) => {"
+      },
+      "fetch_source_url": "https://github.com/spliit-app/spliit/blob/f293974bb3f0da063c1ced76a4abeb48eddee1e3/src/lib/hooks.ts#L79"
+    },
+    {
+      "repository": "jbilcke-hf/clapper",
+      "url": "https://github.com/jbilcke-hf/clapper",
+      "band": "medium",
+      "ssh_url": "git@github.com:jbilcke-hf/clapper.git",
+      "clone_ssh": "git clone git@github.com:jbilcke-hf/clapper.git",
+      "fetch_examples": [
+        {
+          "file": "packages/app/src/app/api/resolve/providers/bigmodel/callCogVideoX.ts",
+          "line": 25,
+          "code": "const generationResponse = await fetch(`${baseUrl}/videos/generations`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/bigmodel/callCogVideoX.ts",
+          "line": 42,
+          "code": "const resultResponse = await fetch(`${baseUrl}/async-result/${id}`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/comfy-comfyicu/index.ts",
+          "line": 57,
+          "code": "const rawResponse = await fetch("
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/hotshot/createHotshotVideo.ts",
+          "line": 26,
+          "code": "const response = await fetch(`${baseUrl}/api/v1/text-to-video/generate`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/letzai/callCreateImage.ts",
+          "line": 20,
+          "code": "const response = await fetch(`${baseUrl}/images`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/kling/createKlingVideo.ts",
+          "line": 24,
+          "code": "const response = await fetch(`${baseUrl}/api/kling/v1/video`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/kling/fetchKlingVideoResult.ts",
+          "line": 20,
+          "code": "const response = await fetch(`${baseUrl}/api/kling/v1/video/${taskId}`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/lumalabs/createDreamMachineVideo.ts",
+          "line": 21,
+          "code": "const response = await fetch(`${baseUrl}/api/luma/v1/video`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/lumalabs/fetchDreamMachineVideoResult.ts",
+          "line": 20,
+          "code": "const response = await fetch(`${baseUrl}/api/luma/v1/video/${taskId}`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/midjourney/createMidjourneyImage.ts",
+          "line": 21,
+          "code": "const response = await fetch(`${baseUrl}/mj/v2/imagine`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/piapi/midjourney/fetchMidjourneyResult.ts",
+          "line": 21,
+          "code": "const response = await fetch(`${baseUrl}/mj/v2/fetch`, {"
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/stabilityai/generateImage.ts",
+          "line": 63,
+          "code": "const response = await fetch("
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/stabilityai/generateVideo.ts",
+          "line": 74,
+          "code": "const response = await fetch("
+        },
+        {
+          "file": "packages/app/src/app/api/resolve/providers/stabilityai/generateVideo.ts",
+          "line": 145,
+          "code": "const res = await fetch("
+        },
+        {
+          "file": "packages/app/src/lib/hf/getSpaceStatus.ts",
+          "line": 17,
+          "code": "const res = await fetch(`https://huggingface.co/api/spaces/${ownerAndId}`, {"
+        },
+        {
+          "file": "packages/app/src/lib/utils/fetchContentToBase64.ts",
+          "line": 4,
+          "code": "const res = await fetch(url, {"
+        },
+        {
+          "file": "packages/app/src/services/api/resolve.ts",
+          "line": 94,
+          "code": "const res = await fetch('/api/resolve', {"
+        },
+        {
+          "file": "packages/app/src/services/assistant/askAssistant.ts",
+          "line": 5,
+          "code": "await fetch('/api/assistant', {"
+        },
+        {
+          "file": "packages/app/src/services/io/useIO.ts",
+          "line": 353,
+          "code": "const res = await fetch(url)"
+        },
+        {
+          "file": "packages/app/src/services/io/useIO.ts",
+          "line": 433,
+          "code": "const res = await fetch(url)"
+        },
+        {
+          "file": "packages/app/src/services/plugins/fetchAndRun.ts",
+          "line": 13,
+          "code": "const res = await fetch(jsCodeUrl)"
+        },
+        {
+          "file": "packages/broadway/src/analysis/loadAgeAndGenderDataset.ts",
+          "line": 60,
+          "code": "const res = await fetch(url)"
+        },
+        {
+          "file": "packages/clap/src/io/fetchClap.ts",
+          "line": 18,
+          "code": "const res = await fetch(url, {"
+        },
+        {
+          "file": "packages/clap/src/io/parseClap.ts",
+          "line": 96,
+          "code": "const res = await fetch(stringOrBlob)"
+        },
+        {
+          "file": "packages/client/src/api/exportClapToVideo.ts",
+          "line": 43,
+          "code": "const res = await fetch(`${aitubeApiUrl}export?${queryString.stringify(params)}`, {"
+        },
+        {
+          "file": "packages/io/src/fetch/downloadFileAsBase64.ts",
+          "line": 7,
+          "code": "const response = await fetch(remoteUrl, {"
+        },
+        {
+          "file": "packages/io/src/read/readLocalOrRemotePlainText.ts",
+          "line": 7,
+          "code": "const res = await fetch(input)"
+        },
+        {
+          "file": "packages/timeline/src/components/cells/Waveform.tsx",
+          "line": 125,
+          "code": "fetch(segment.assetUrl)"
+        }
+      ],
+      "fetch_example_count": 28,
+      "language": "TypeScript",
+      "github_size_kb": 6199,
+      "license": "GPL-3.0",
+      "commit": "5efef3dea30e84a8ebeeac86f1d70baa3804a6f1",
+      "source_url": "https://codeload.github.com/jbilcke-hf/clapper/zip/5efef3dea30e84a8ebeeac86f1d70baa3804a6f1",
+      "archive_sha256": "49f248f92a42046984d1dd9c4a5e0adc3021267a16a3c91b8e027b0616af5c4d",
+      "archive_bytes": 1692065,
+      "source_files": 1074,
+      "directory": "repositories\\jbilcke-hf__clapper",
+      "description": "Clapper.app, a video synthesizer and sequencer designed for the age of AI cinema",
+      "run_scripts": {
+        "dev": "bun run --cwd packages/app dev",
+        "start": "bun run --cwd packages/app start"
+      },
+      "engines": {
+        "bun": ">=1.0.0"
+      },
+      "package_manager": "bun@1.0.25",
+      "fetch_evidence": {
+        "file": "packages/app/src/services/api/resolve.ts",
+        "line": 94,
+        "code": "const res = await fetch('/api/resolve', {"
+      },
+      "fetch_source_url": "https://github.com/jbilcke-hf/clapper/blob/5efef3dea30e84a8ebeeac86f1d70baa3804a6f1/packages/app/src/services/api/resolve.ts#L94"
+    },
+    {
+      "repository": "Prithvi-Web/TreeMap-Disk-Visualizer",
+      "url": "https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer",
+      "band": "medium",
+      "ssh_url": "git@github.com:Prithvi-Web/TreeMap-Disk-Visualizer.git",
+      "clone_ssh": "git clone git@github.com:Prithvi-Web/TreeMap-Disk-Visualizer.git",
+      "fetch_examples": [
+        {
+          "file": "src/services/cloud/oauth.ts",
+          "line": 222,
+          "code": "const resp = await fetch(pending.tokenUrl, {"
+        },
+        {
+          "file": "src/services/cloud/oauth.ts",
+          "line": 267,
+          "code": "const resp = await fetch(tokenUrl, {"
+        },
+        {
+          "file": "src/services/cloud/providers.ts",
+          "line": 67,
+          "code": "resp = await fetch(url, {"
+        },
+        {
+          "file": "src/ui/app/005-fx-liquid-goo.js",
+          "line": 931,
+          "code": "res = await fetch(url, options);"
+        }
+      ],
+      "fetch_example_count": 4,
+      "language": "TypeScript",
+      "github_size_kb": 21851,
+      "license": "MIT",
+      "commit": "e5a2ae92e8e9b99e8f30a2327ce43189fdce5ac0",
+      "source_url": "https://codeload.github.com/Prithvi-Web/TreeMap-Disk-Visualizer/zip/e5a2ae92e8e9b99e8f30a2327ce43189fdce5ac0",
+      "archive_sha256": "82c288645850ff54608bacb2b00f6f6e6889b3ce2042ec190f835510de5c9d32",
+      "archive_bytes": 15645419,
+      "source_files": 1194,
+      "directory": "repositories\\Prithvi-Web__TreeMap-Disk-Visualizer",
+      "description": "TreeMap is a fully downloadable app that can run on mac, windows, and linux. That visualizeses all of your disk-space into charts and square board. It also lets you delete unwanted files and opens files for you aswell. ",
+      "run_scripts": {
+        "dev": "tsx watch src/index.ts",
+        "start": "node dist/index.js"
+      },
+      "engines": {
+        "node": ">=20"
+      },
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "src/services/cloud/oauth.ts",
+        "line": 222,
+        "code": "const resp = await fetch(pending.tokenUrl, {"
+      },
+      "fetch_source_url": "https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer/blob/e5a2ae92e8e9b99e8f30a2327ce43189fdce5ac0/src/services/cloud/oauth.ts#L222"
+    },
+    {
+      "repository": "cars10/elasticvue",
+      "url": "https://github.com/cars10/elasticvue",
+      "band": "medium",
+      "ssh_url": "git@github.com:cars10/elasticvue.git",
+      "clone_ssh": "git clone git@github.com:cars10/elasticvue.git",
+      "fetch_examples": [
+        {
+          "file": "src/components/base/UpdateCheck.vue",
+          "line": 20,
+          "code": "const response = await fetch(url, { headers: uuidHeader() })"
+        },
+        {
+          "file": "src/composables/components/predefinedclusters/PredefinedClusters.ts",
+          "line": 25,
+          "code": "const response = await fetch('/api/default_clusters.json')"
+        }
+      ],
+      "fetch_example_count": 2,
+      "language": "TypeScript",
+      "github_size_kb": 19399,
+      "license": "MIT",
+      "commit": "b5b9322ffe484c3299ad10ae565fdbc0f6fd0437",
+      "source_url": "https://codeload.github.com/cars10/elasticvue/zip/b5b9322ffe484c3299ad10ae565fdbc0f6fd0437",
+      "archive_sha256": "da7d914bf1cd3cbb029fb8b5a4a2d9e668d15b36be5c65dc4c2b32bac22ae18d",
+      "archive_bytes": 2216732,
+      "source_files": 439,
+      "directory": "repositories\\cars10__elasticvue",
+      "description": "Elasticsearch gui - desktop app, browser extension, docker, self hosted",
+      "run_scripts": {
+        "dev": "vite"
+      },
+      "engines": {
+        "node": ">=24.15.0"
+      },
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "src/components/base/UpdateCheck.vue",
+        "line": 20,
+        "code": "const response = await fetch(url, { headers: uuidHeader() })"
+      },
+      "fetch_source_url": "https://github.com/cars10/elasticvue/blob/b5b9322ffe484c3299ad10ae565fdbc0f6fd0437/src/components/base/UpdateCheck.vue#L20"
+    },
+    {
+      "repository": "steveseguin/electroncapture",
+      "url": "https://github.com/steveseguin/electroncapture",
+      "band": "large",
+      "ssh_url": "git@github.com:steveseguin/electroncapture.git",
+      "clone_ssh": "git clone git@github.com:steveseguin/electroncapture.git",
+      "fetch_examples": [
+        {
+          "file": "fetch-streams.js",
+          "line": 48,
+          "code": "const response = await fetch(args.url, {"
+        }
+      ],
+      "fetch_example_count": 1,
+      "language": "JavaScript",
+      "github_size_kb": 48010,
+      "license": "GPL-3.0",
+      "commit": "c3d731d735ec36eb3451fef0eb93ba155d3e57a3",
+      "source_url": "https://codeload.github.com/steveseguin/electroncapture/zip/c3d731d735ec36eb3451fef0eb93ba155d3e57a3",
+      "archive_sha256": "01139c7977833803d50c278f5ad6b593e6a04103dfabfc57f906fe6a6103ac8c",
+      "archive_bytes": 1510273,
+      "source_files": 172,
+      "directory": "repositories\\steveseguin__electroncapture",
+      "description": "Playback video in a frameless electron app for screen-sharing and window capture",
+      "run_scripts": {
+        "start": "electron ."
+      },
+      "engines": {
+        "node": ">=22.12.0",
+        "npm": ">=9.0.0"
+      },
+      "package_manager": null,
+      "fetch_evidence": {
+        "file": "fetch-streams.js",
+        "line": 48,
+        "code": "const response = await fetch(args.url, {"
+      },
+      "fetch_source_url": "https://github.com/steveseguin/electroncapture/blob/c3d731d735ec36eb3451fef0eb93ba155d3e57a3/fetch-streams.js#L48"
+    },
+    {
+      "repository": "aeharding/voyager",
+      "url": "https://github.com/aeharding/voyager",
+      "band": "large",
+      "ssh_url": "git@github.com:aeharding/voyager.git",
+      "clone_ssh": "git clone git@github.com:aeharding/voyager.git",
+      "fetch_examples": [
+        {
+          "file": "src/services/app.ts",
+          "line": 27,
+          "code": "const response = await fetch(\"/_config\");"
+        },
+        {
+          "file": "src/services/lemmyverse.ts",
+          "line": 28,
+          "code": "const data = await fetch("
+        }
+      ],
+      "fetch_example_count": 2,
+      "language": "TypeScript",
+      "github_size_kb": 69670,
+      "license": "AGPL-3.0",
+      "commit": "6a157574a425ac8770c1b33ae6c97da160d51ccd",
+      "source_url": "https://codeload.github.com/aeharding/voyager/zip/6a157574a425ac8770c1b33ae6c97da160d51ccd",
+      "archive_sha256": "2bd03e0c46baa19f514d2323a68e8d0c438f806479e129d8c7e8bea265b974de",
+      "archive_bytes": 50059384,
+      "source_files": 1393,
+      "directory": "repositories\\aeharding__voyager",
+      "description": "Voyager \u2014 a beautiful app for Lemmy and Piefed",
+      "run_scripts": {
+        "dev": "vite"
+      },
+      "engines": null,
+      "package_manager": "pnpm@11.20.0+sha512.9a6f330a95b66446ea088faf1521405a8a01f07fde7124cc9958dfed52d4bb436737e65b08f85f37b46fcba375092558ac51262b816844b22f63406ed166bfee",
+      "fetch_evidence": {
+        "file": "src/services/app.ts",
+        "line": 27,
+        "code": "const response = await fetch(\"/_config\");"
+      },
+      "fetch_source_url": "https://github.com/aeharding/voyager/blob/6a157574a425ac8770c1b33ae6c97da160d51ccd/src/services/app.ts#L27"
+    }
+  ],
+  "rejections": [],
+  "method": {
+    "selection": "Retained the six original pinned applications with fetch() and selected four replacements from the saved GitHub search pools, shuffled with seed 20261122. Four replacements were refreshed using public repository metadata on 2026-11-26. Size bands: 2 tiny, 3 small, 3 medium, 2 large. This is a reviewed random shortlist, not a uniform random sample of GitHub.",
+    "fetch_verification": "Conservative lexical scan skips strings/comments and test, script, build, dependency and benchmark directories. A concrete direct fetch() call in application source was manually reviewed for each final repository; its exact file, line, snippet, and commit-pinned GitHub URL are recorded.",
+    "downloads": "All 10 commit-pinned source ZIPs were downloaded and checked during extraction. Archive SHA-256 values are recorded. These are source snapshots without .git history. Dependencies were not installed and applications were not executed.",
+    "ssh": "ssh_url contains the SSH clone URL and clone_ssh contains the full command. Cloning follows the current default branch; check out the commit column to match this dataset.",
+    "replaced": [
+      "burakorkmez/fullstack-chat-app",
+      "liriliri/rem",
+      "ShadowArcanist/netviz",
+      "NetEase/tango"
+    ]
+  }
+}
