@@ -35,5 +35,41 @@ class FetchCallerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             caller.call("http://localhost:9000/users/${id}")
 
+    @patch("scripts.fetch_caller.httpx.Client")
+    def test_get_with_custom_header_does_not_require_get_in_allow_methods(self, mock_client):
+        client = mock_client.return_value.__enter__.return_value
+        client.request.side_effect = [
+            httpx.Response(204, headers={
+                "Access-Control-Allow-Headers": "X-Token",
+            }),
+            httpx.Response(200, text="OK"),
+        ]
+
+        caller = FetchCaller("http://localhost:8000")
+        result = caller.call(
+            "http://localhost:9000/users",
+            {"method": "GET", "headers": {"X-Token": "abc"}},
+        )
+
+        self.assertTrue(result.completed)
+        self.assertTrue(result.preflight_completed)
+        self.assertEqual(client.request.call_args_list[0].args[0], "OPTIONS")
+
+    @patch("scripts.fetch_caller.httpx.Client")
+    def test_unsafe_method_still_requires_allow_methods(self, mock_client):
+        client = mock_client.return_value.__enter__.return_value
+        client.request.return_value = httpx.Response(204, headers={
+            "Access-Control-Allow-Methods": "POST",
+        })
+
+        caller = FetchCaller("http://localhost:8000")
+        result = caller.call(
+            "http://localhost:9000/users",
+            {"method": "DELETE"},
+        )
+
+        self.assertFalse(result.completed)
+        self.assertEqual(result.error_name, "CorsPreflightFailure")
+
 if __name__ == "__main__":
     unittest.main()

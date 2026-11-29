@@ -3,6 +3,8 @@ from urllib.parse import urljoin, urlsplit
 
 import httpx
 
+CORS_SAFELISTED_METHODS = {"GET", "HEAD", "POST"}
+
 def get_origin(url: str) -> str:
     parts = urlsplit(url)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
@@ -106,7 +108,7 @@ class FetchCaller:
                 if cross_origin or method not in {"GET", "HEAD"}:
                     conn_headers["origin"] = self.origin
 
-                unsafe_method = method not in {"GET", "HEAD"}
+                unsafe_method = method not in CORS_SAFELISTED_METHODS
                 unsafe_headers = any(
                     name not in {"accept", "accept-language", "content-language", "content-type"}
                     or (name == "content-type" and value.lower().split(";", 1)[0].strip()
@@ -126,9 +128,14 @@ class FetchCaller:
                     result.preflight_status = response.status_code
                     result.preflight_headers = dict(response.headers)
 
-                    allowed_methods = result.preflight_headers.get(
+                    allowed_methods_value = result.preflight_headers.get(
                         "access-control-allow-methods", ""
-                    ).upper()
+                    )
+                    allowed_methods = {
+                        name.strip().upper()
+                        for name in allowed_methods_value.split(",")
+                        if name.strip()
+                    }
                     allowed_headers_value = result.preflight_headers.get(
                         "access-control-allow-headers", ""
                     )
@@ -137,7 +144,11 @@ class FetchCaller:
                         for name in allowed_headers_value.split(",")
                         if name.strip()
                     }
-                    method_allowed = "*" in allowed_methods or method in allowed_methods
+                    method_allowed = (
+                        method in CORS_SAFELISTED_METHODS
+                        or "*" in allowed_methods
+                        or method in allowed_methods
+                    )
                     headers_allowed = "*" in allowed_headers or all(
                         name in allowed_headers for name in headers
                     )
