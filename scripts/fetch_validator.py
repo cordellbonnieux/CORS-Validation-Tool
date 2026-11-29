@@ -29,7 +29,11 @@ class FetchValidator:
                 title, description = self.OUTCOMES["7"]
                 return "7", title, description
 
-        if result.status in {301, 302, 303, 307, 308} and "location" in result.headers:
+        if (
+            result.status in {301, 302, 303, 307, 308}
+            and "location" in result.headers
+            and not result.redirect_chain
+        ):
             title, description = self.OUTCOMES["6"]
             return "6", title, description
 
@@ -51,6 +55,9 @@ class FetchValidator:
         codes = {finding.code for finding in findings}
 
         if "cors_origin_missing" in codes or "cors_origin_mismatch" in codes:
+            if result.redirect_cross_origin:
+                title, description = self.OUTCOMES["6"]
+                return "6", title, description
             title, description = self.OUTCOMES["2"]
             return "2", title, description
 

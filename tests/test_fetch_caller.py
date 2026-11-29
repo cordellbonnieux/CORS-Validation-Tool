@@ -71,5 +71,24 @@ class FetchCallerTests(unittest.TestCase):
         self.assertFalse(result.completed)
         self.assertEqual(result.error_name, "CorsPreflightFailure")
 
+    @patch("scripts.fetch_caller.httpx.Client")
+    def test_cross_origin_redirect_follows_to_final_response(self, mock_client):
+        client = mock_client.return_value.__enter__.return_value
+        client.request.side_effect = [
+            httpx.Response(302, headers={"Location": "http://localhost:9001/cors-target"}),
+            httpx.Response(200, headers={"Access-Control-Allow-Origin": "*"}, text="OK"),
+        ]
+
+        caller = FetchCaller("http://localhost:8000")
+        result = caller.call("http://localhost:9000/redirect")
+
+        self.assertTrue(result.completed)
+        self.assertTrue(result.redirect_cross_origin)
+        self.assertEqual(
+            result.requested_url,
+            "http://localhost:9001/cors-target",
+        )
+        self.assertEqual(client.request.call_count, 2)
+
 if __name__ == "__main__":
     unittest.main()
