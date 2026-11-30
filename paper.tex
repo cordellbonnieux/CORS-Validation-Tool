@@ -46,13 +46,18 @@ component, formatting, style, styling, insert
 \end{IEEEkeywords}
 
 \section{Introduction}
+\label{sec:introduction}
 For JavaScript (JS) and Typescript (TS) applications, \verb|fetch()| requests can fail because an application’s request data may not match the server’s data policies. These data mismatches can lead to errors that may not be found until runtime; this leaves developers to determine whether a correction requires changes to the client, server, or deployment configuration. Therefore, we propose a tool that will search an application’s JS/TS files for functions containing \verb|fetch()| calls. The tool will attempt \verb|fetch()| calls and log the responses for each. If the \verb|fetch()| call’s promise returns successfully the tool will then analyze the function and the returned data. If any properties go unused, or if the function expects properties which aren’t present, then this will also be logged. 
 
 \section{Existing Works}
-TODO
+\label{sec:existing-works}
+Two key parts concern checking the validity of CORS mechanisms: Does the client construct a request that the API accepts, and does a successful response contain the data the client expects? Wittern et al. ~\cite{wittern} addressed the first question for JavaScript clients. Their checker locates jQuery requests and traces their inputs backward through the code, using symbolic values when an input depends on runtime data. It then checks the HTTP method, endpoint path, query parameters, and JSON payload against the API specification, which reconstructs what the client sent. That being said, checking what the client can use also requires examining how it reads the response.
+
+Prior work on responses is touched on by several sources. Huang et al. ~\cite{huang} analyzed compiled Java server code to generate an OpenAPI specification describing endpoints, parameters, and responses. Hosono et al. ~\cite{hosono} examined the reliability of API documentation by comparing documented response structures with those returned by the service. QuickREST used OpenAPI specifications to generate tests that issue HTTP requests and check the returned data ~\cite{karlsson}. These approaches demonstrate how to describe or test the response that a service promises. But in order to validate a request, we must also determine which properties a particular client reads and what types it expects those properties to have.
+
+Habib et al. ~\cite{habib} approached data compatibility through JSON subschema checking, which can identify structural mismatches before a finalized JSON value is available. Our approach examines the same compatibility question at the point where a JavaScript client receives a live response. It analyzes client files across a project directory, identifies \verb|fetch()| requests, and infers the properties and types that the client expects. For requests that succeed, it compares those expectations with the returned JSON and reports missing properties or type mismatches. Which is how the client code supplies the response expectations even when the API documentation is unavailable.
 
 \section{Methodology}
-
 Given a directory with sufficient user access, the Static Fetch Validation Tool will be a Python program that parses .js, .ts, .jsx, and .tsx files for functions containing \verb|fetch()| calls. It will request access from the developer to read any related environment variables. The Python program will store each \verb|fetch()| call, its respective arguments and argument values, and its source file and line number. 
 
 The program will then iterate through stored \verb|fetch()| calls and simulate each with httpx.py. It will record a comparison of the data expected in the caller function and the real response. Responses that generate errors will be highlighted with their corresponding callsite file name and line number. If the response is not an error, the tool will compare the received data and the calling function. If the calling function expects properties not contained in the response, the tool will also highlight that as an error. \\ \\
