@@ -1,0 +1,456 @@
+[
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/apply-ai-code-stream/route.ts",
+    "line_number": 461,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "${apiUrl}",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ packages: uniquePackages, sandboxId: sandboxId || providerInstance.getSandboxInfo()?.sandboxId }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${apiUrl}",
+    "unresolved_parameters": [
+      "apiUrl"
+    ]
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/apply-ai-code/route.ts",
+    "line_number": 237,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/install-packages",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ packages: uniquePackages }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/install-packages",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/apply-ai-code/route.ts",
+    "line_number": 281,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/detect-and-install-packages",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: filesForPackageDetection }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/detect-and-install-packages",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/apply-ai-code/route.ts",
+    "line_number": 315,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/restart-vite",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/restart-vite",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/apply-ai-code/route.ts",
+    "line_number": 729,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "${request.nextUrl.origin}/api/auto-complete-components",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ missingImports, model: 'claude-sonnet-4-20250514' }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${request.nextUrl.origin}/api/auto-complete-components",
+    "unresolved_parameters": [
+      "request.nextUrl.origin"
+    ]
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/extract-brand-styles/route.ts",
+    "line_number": 22,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "https://api.firecrawl.dev/v2/scrape",
+      "{ method: 'POST', headers: { 'Authorization': `Bearer ${FIRECRAWL_API_KEY}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ url: url, formats: ['branding'], }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.firecrawl.dev/v2/scrape",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/generate-ai-code-stream/route.ts",
+    "line_number": 202,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/analyze-edit-intent",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, manifest, model }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/analyze-edit-intent",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/generate-ai-code-stream/route.ts",
+    "line_number": 333,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/get-sandbox-files",
+      "{ method: 'GET', headers: { 'Content-Type': 'application/json' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/get-sandbox-files",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/generate-ai-code-stream/route.ts",
+    "line_number": 347,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/analyze-edit-intent",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, manifest, model }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/analyze-edit-intent",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/generate-ai-code-stream/route.ts",
+    "line_number": 976,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/get-sandbox-files",
+      "{ method: 'GET', headers: { 'Content-Type': 'application/json' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/get-sandbox-files",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/generate-ai-code-stream/route.ts",
+    "line_number": 1021,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "http://localhost:3000/api/analyze-edit-intent",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, manifest: filesData.manifest, model }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3000/api/analyze-edit-intent",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/scrape-url-enhanced/route.ts",
+    "line_number": 38,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "https://api.firecrawl.dev/v1/scrape",
+      "{ method: 'POST', headers: { 'Authorization': `Bearer ${FIRECRAWL_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ url, formats: ['markdown', 'html', 'screenshot'], waitFor: 3000, timeout: 30000, blockAds: true, maxAge: 3600000, // Use cached data if less than 1 hour old (500% faster!) actions: [ { type: 'wait', milliseconds: 2000 }, { type: 'screenshot', fullPage: false // Just visible viewport for performance } ] }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.firecrawl.dev/v1/scrape",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "app/api/search/route.ts",
+    "line_number": 12,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "https://api.firecrawl.dev/v1/search",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.FIRECRAWL_API_KEY}`, }, body: JSON.stringify({ query, limit: 10, scrapeOptions: { formats: ['markdown', 'screenshot'], onlyMainContent: true, }, }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.firecrawl.dev/v1/search",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 250,
+    "parent_function_name": "AISandboxPage.initializePage",
+    "call_arguments": [
+      "/api/conversation-state",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'clear-old' }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/conversation-state",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 431,
+    "parent_function_name": "AISandboxPage.installPackages",
+    "call_arguments": [
+      "/api/install-packages",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ packages }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/install-packages",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 494,
+    "parent_function_name": "AISandboxPage.checkSandboxStatus",
+    "call_arguments": [
+      "/api/sandbox-status"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/sandbox-status",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 548,
+    "parent_function_name": "AISandboxPage.createSandbox",
+    "call_arguments": [
+      "/api/create-ai-sandbox-v2",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/create-ai-sandbox-v2",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 645,
+    "parent_function_name": "AISandboxPage.applyGeneratedCode",
+    "call_arguments": [
+      "/api/apply-ai-code-stream",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ response: code, isEdit: isEdit, packages: pendingPackages, sandboxId: effectiveSandboxData?.sandboxId // Pass the sandbox ID to ensure proper connection }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apply-ai-code-stream",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 1073,
+    "parent_function_name": "AISandboxPage.fetchSandboxFiles",
+    "call_arguments": [
+      "/api/get-sandbox-files",
+      "{ method: 'GET', headers: { 'Content-Type': 'application/json', } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/get-sandbox-files",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 1798,
+    "parent_function_name": "AISandboxPage.sendChatMessage",
+    "call_arguments": [
+      "/api/generate-ai-code-stream",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: message, model: aiModel, context: fullContext, isEdit: conversationContext.appliedCode.length > 0 }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/generate-ai-code-stream",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 2163,
+    "parent_function_name": "AISandboxPage.downloadZip",
+    "call_arguments": [
+      "/api/create-zip",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/create-zip",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 2599,
+    "parent_function_name": "AISandboxPage.captureUrlScreenshot",
+    "call_arguments": [
+      "/api/scrape-screenshot",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/scrape-screenshot",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 2718,
+    "parent_function_name": "AISandboxPage.startGeneration",
+    "call_arguments": [
+      "/api/extract-brand-styles",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, prompt: brandExtensionPrompt }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/extract-brand-styles",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 2764,
+    "parent_function_name": "AISandboxPage.startGeneration",
+    "call_arguments": [
+      "/api/scrape-url-enhanced",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/scrape-url-enhanced",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/generation/page.tsx",
+    "line_number": 3017,
+    "parent_function_name": "AISandboxPage.startGeneration",
+    "call_arguments": [
+      "/api/generate-ai-code-stream",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, model: aiModel, context: { sandboxId: sandboxData?.sandboxId, structure: structureContent, conversationContext: conversationContext } }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/generate-ai-code-stream",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "app/page.tsx",
+    "line_number": 201,
+    "parent_function_name": "HomePage.performSearch",
+    "call_arguments": [
+      "/api/search",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: searchQuery }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/search",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "ControlPanel.tsx",
+    "file_path": "components/app/(home)/sections/ai-readiness/ControlPanel.tsx",
+    "line_number": 788,
+    "parent_function_name": "ControlPanel",
+    "call_arguments": [
+      "/api/ai-analysis",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, htmlContent: analysisData?.htmlContent || '', currentChecks: checks }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/ai-analysis",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "getImageSrc.ts",
+    "file_path": "components/shared/image/getImageSrc.ts",
+    "line_number": 28,
+    "parent_function_name": "supportsEncode",
+    "call_arguments": [
+      "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAABYAAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgSAAAAAAABNjb2xybmNseAACAAIABoAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAAB5tZGF0EgAKBzgADlAgIGkyCR/wAABAAACvcA=="
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAABYAAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgSAAAAAAABNjb2xybmNseAACAAIABoAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAAB5tZGF0EgAKBzgADlAgIGkyCR/wAABAAACvcA==",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "build-validator.ts",
+    "file_path": "lib/build-validator.ts",
+    "line_number": 18,
+    "parent_function_name": "validateBuild",
+    "call_arguments": [
+      "${sandboxUrl}",
+      "{ headers: { 'User-Agent': 'OpenLovable-Validator', 'Cache-Control': 'no-cache' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${sandboxUrl}",
+    "unresolved_parameters": [
+      "sandboxUrl"
+    ]
+  },
+  {
+    "file_name": "morph-fast-apply.ts",
+    "file_path": "lib/morph-fast-apply.ts",
+    "line_number": 44,
+    "parent_function_name": "morphChatCompletionsCreate",
+    "call_arguments": [
+      "https://api.morphllm.com/v1/chat/completions",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.MORPH_API_KEY}` }, body: JSON.stringify(payload) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.morphllm.com/v1/chat/completions",
+    "unresolved_parameters": []
+  }
+]

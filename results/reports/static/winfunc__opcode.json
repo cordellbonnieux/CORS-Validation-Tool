@@ -1,0 +1,19 @@
+[
+  {
+    "file_name": "apiAdapter.ts",
+    "file_path": "src/lib/apiAdapter.ts",
+    "line_number": 107,
+    "parent_function_name": "restApiCall",
+    "call_arguments": [
+      "${url.toString()}",
+      "{ method: 'GET', headers: { 'Content-Type': 'application/json', }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url.toString()}",
+    "unresolved_parameters": [
+      "url.toString()"
+    ]
+  }
+]

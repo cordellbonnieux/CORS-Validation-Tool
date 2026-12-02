@@ -1,0 +1,54 @@
+{
+  "source": {
+    "file_name": "PredefinedClusters.ts",
+    "file_path": "src/composables/components/predefinedclusters/PredefinedClusters.ts",
+    "line_number": 25,
+    "parent_function_name": "loadPredefinedClusters",
+    "call_arguments": [
+      "/api/default_clusters.json"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/default_clusters.json",
+    "unresolved_parameters": []
+  },
+  "execution": {
+    "requested_url": "https://app.elasticvue.com/api/default_clusters.json",
+    "origin": "https://app.elasticvue.com",
+    "method": "GET",
+    "mode": "cors",
+    "credentials": "same-origin",
+    "requested_headers": {},
+    "preflight_completed": true,
+    "preflight_status": null,
+    "preflight_headers": {},
+    "completed": true,
+    "status": 200,
+    "headers": {
+      "server": "nginx",
+      "date": "Wed, 02 Dec 2026 06:45:28 GMT",
+      "content-type": "text/html",
+      "transfer-encoding": "chunked",
+      "connection": "keep-alive",
+      "vary": "Accept-Encoding",
+      "last-modified": "Sun, 29 Nov 2026 12:08:16 GMT",
+      "etag": "W/\"6b0c15b0-436\"",
+      "content-encoding": "gzip"
+    },
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/favicon-D555SDe-.ico\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Elasticvue</title>\n  <script type=\"module\" crossorigin src=\"/assets/index-B8Qmrj9F.js\"></script>\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/QItem-CeTfaifO.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/QChip-DpKEVcLS.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/private.use-form-DEWrp7i0.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/CustomInput-Crown1H3.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/QMenu-CyJ-D889.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/ClosePopup-aO4te_iH.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/FilterInput-CI91UTLN.js\">\n  <link rel=\"modulepreload\" crossorigin href=\"/assets/pretty-bytes-SJU-SMoG.js\">\n  <link rel=\"stylesheet\" crossorigin href=\"/assets/index-BEnilill.css\">\n</head>\n<body>\n<div id=\"app\"></div>\n</body>\n</html>\n",
+    "error_name": "",
+    "error_message": "",
+    "redirect_chain": [
+      "https://app.elasticvue.com/api/default_clusters.json"
+    ],
+    "redirect_cross_origin": false
+  },
+  "findings": [],
+  "cors_outcome": {
+    "code": "pass",
+    "title": "Pass",
+    "description": "No CORS block was detected."
+  },
+  "property_validation": "not_checked"
+}

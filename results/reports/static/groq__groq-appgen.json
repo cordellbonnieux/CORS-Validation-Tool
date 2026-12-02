@@ -1,0 +1,234 @@
+[
+  {
+    "file_name": "route.ts",
+    "file_path": "src/app/api/report/route.ts",
+    "line_number": 36,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "${slackWebhookUrl}",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ ban_url: banUrl, app_url: appUrl }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${slackWebhookUrl}",
+    "unresolved_parameters": [
+      "slackWebhookUrl"
+    ]
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "src/app/apps/[sessionId]/[version]/page.tsx",
+    "line_number": 33,
+    "parent_function_name": "SharedApp.fetchHtml",
+    "call_arguments": [
+      "/api/apps/${params.sessionId}/${params.version}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${params.sessionId}/${params.version}",
+    "unresolved_parameters": [
+      "params.sessionId",
+      "params.version"
+    ]
+  },
+  {
+    "file_name": "page.tsx",
+    "file_path": "src/app/block/page.tsx",
+    "line_number": 15,
+    "parent_function_name": "BlockPage.handleBlock",
+    "call_arguments": [
+      "${ROOT_URL}/api/block?ip=${encodeURIComponent( ip )}&token=${encodeURIComponent(token)}",
+      "{ method: \"GET\", }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${ROOT_URL}/api/block?ip=${encodeURIComponent( ip )}&token=${encodeURIComponent(token)}",
+    "unresolved_parameters": [
+      "ROOT_URL",
+      "encodeURIComponent(\n          ip\n        )",
+      "encodeURIComponent(token)"
+    ]
+  },
+  {
+    "file_name": "gallery-listing.tsx",
+    "file_path": "src/app/components/gallery-listing.tsx",
+    "line_number": 30,
+    "parent_function_name": "GalleryListing",
+    "call_arguments": [
+      "${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "remove-button.tsx",
+    "file_path": "src/app/components/remove-button.tsx",
+    "line_number": 31,
+    "parent_function_name": "RemoveButton.handleRemove",
+    "call_arguments": [
+      "/api/apps/${sessionId}/${version}/remove",
+      "{ method: \"POST\", }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${sessionId}/${version}/remove",
+    "unresolved_parameters": [
+      "sessionId",
+      "version"
+    ]
+  },
+  {
+    "file_name": "report-button.tsx",
+    "file_path": "src/app/components/report-button.tsx",
+    "line_number": 18,
+    "parent_function_name": "ReportButton.reportApp",
+    "call_arguments": [
+      "/api/report",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\", }, body: JSON.stringify({ sessionId, appUrl: `${window.location.origin}/apps/${sessionId}/${version}`, rootUrl: window.location.origin, version, }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/report",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "studio-view.tsx",
+    "file_path": "src/app/components/studio-view.tsx",
+    "line_number": 74,
+    "parent_function_name": "HomeContent.loadSourceVersion",
+    "call_arguments": [
+      "/api/apps/${source}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${source}",
+    "unresolved_parameters": [
+      "source"
+    ]
+  },
+  {
+    "file_name": "upvote-button.tsx",
+    "file_path": "src/app/components/upvote-button.tsx",
+    "line_number": 22,
+    "parent_function_name": "UpvoteButton.fetchUpvotes",
+    "call_arguments": [
+      "/api/apps/${sessionId}/${version}/upvote",
+      "{ method: \"GET\", }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${sessionId}/${version}/upvote",
+    "unresolved_parameters": [
+      "sessionId",
+      "version"
+    ]
+  },
+  {
+    "file_name": "upvote-button.tsx",
+    "file_path": "src/app/components/upvote-button.tsx",
+    "line_number": 49,
+    "parent_function_name": "UpvoteButton.handleUpvote",
+    "call_arguments": [
+      "/api/apps/${sessionId}/${version}/upvote",
+      "{ method: \"POST\", }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${sessionId}/${version}/upvote",
+    "unresolved_parameters": [
+      "sessionId",
+      "version"
+    ]
+  },
+  {
+    "file_name": "MicrophoneButton.tsx",
+    "file_path": "src/components/MicrophoneButton.tsx",
+    "line_number": 34,
+    "parent_function_name": "MicrophoneButton.startRecording.mediaRecorder.current.onstop",
+    "call_arguments": [
+      "/api/transcribe",
+      "{ method: \"POST\", body: formData, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/transcribe",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "share-button.tsx",
+    "file_path": "src/components/share-button.tsx",
+    "line_number": 44,
+    "parent_function_name": "ShareButton.handleShare",
+    "call_arguments": [
+      "/api/apps/${sessionId}/${version}",
+      "{ method: \"POST\", body: JSON.stringify({ html: currentHtml, signature, title, description, avoidGallery, }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/apps/${sessionId}/${version}",
+    "unresolved_parameters": [
+      "sessionId",
+      "version"
+    ]
+  },
+  {
+    "file_name": "share-button.tsx",
+    "file_path": "src/components/share-button.tsx",
+    "line_number": 67,
+    "parent_function_name": "ShareButton.fetchSuggestions",
+    "call_arguments": [
+      "/api/suggest",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\", }, body: JSON.stringify({ html: currentHtml }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/suggest",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "studio-provider.tsx",
+    "file_path": "src/providers/studio-provider.tsx",
+    "line_number": 85,
+    "parent_function_name": "generateHtml",
+    "call_arguments": [
+      "/api/generate",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\", }, body: JSON.stringify({ ...{ query: currentQuery, currentHtml, drawingData, theme: resolvedTheme, model: model, stream: true }, sessionId, version: history.length > 0 ? String(history.length + 1) : \"1\", }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/generate",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "studio-provider.tsx",
+    "file_path": "src/providers/studio-provider.tsx",
+    "line_number": 221,
+    "parent_function_name": "submitFeedback",
+    "call_arguments": [
+      "/api/generate",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\", }, body: JSON.stringify({ currentHtml: history[historyIndex].html, feedback: currentFeedback.trim(), theme: resolvedTheme, stream: true, model: model, sessionId, version: history.length > 0 ? String(history.length + 1) : \"1\", }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/generate",
+    "unresolved_parameters": []
+  }
+]

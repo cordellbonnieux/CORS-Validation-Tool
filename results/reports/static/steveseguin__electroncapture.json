@@ -1,0 +1,455 @@
+[
+  {
+    "file_name": "enhance-commits.js",
+    "file_path": ".github/scripts/enhance-commits.js",
+    "line_number": 557,
+    "parent_function_name": "updatePRDescription",
+    "call_arguments": [
+      "${apiUrl}",
+      "{ method: 'patch', headers: { 'Authorization': `token ${process.env.GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json', 'User-Agent': 'GitHub-Action-Enhance-Commits' }, body: JSON.stringify({ body: enhancedDescription }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${apiUrl}",
+    "unresolved_parameters": [
+      "apiUrl"
+    ]
+  },
+  {
+    "file_name": "fetch-streams.js",
+    "file_path": "fetch-streams.js",
+    "line_number": 48,
+    "parent_function_name": "setupFetchStreams",
+    "call_arguments": [
+      "${args.url}",
+      "{ method: args.method || 'GET', headers: { ...args.headers }, signal: entry.controller.signal, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${args.url}",
+    "unresolved_parameters": [
+      "args.url"
+    ]
+  },
+  {
+    "file_name": "install-custom-electron.js",
+    "file_path": "scripts/install-custom-electron.js",
+    "line_number": 124,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "${downloadUrl}",
+      "{ redirect: 'follow', headers: { 'User-Agent': 'electroncapture-custom-installer' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${downloadUrl}",
+    "unresolved_parameters": [
+      "downloadUrl"
+    ]
+  },
+  {
+    "file_name": "install-custom-electron.js",
+    "file_path": "scripts/install-custom-electron.js",
+    "line_number": 250,
+    "parent_function_name": "loadChecksums",
+    "call_arguments": [
+      "${manifestUrl}",
+      "{ redirect: 'follow', headers: { 'User-Agent': 'electroncapture-custom-installer' } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${manifestUrl}",
+    "unresolved_parameters": [
+      "manifestUrl"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 87,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/finite'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 96,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/slow?owner'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 106,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/error'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 107,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/empty'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 109,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/broken'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 123,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "`/slow?batch=${i}`"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 130,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "`/slow?reload=${cycle}`"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 138,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${second}",
+      "'/slow?closed'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${second}",
+    "unresolved_parameters": [
+      "second"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 142,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/slow?crashed'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "fetch-streams-runtime.js",
+    "file_path": "test/fetch-streams-runtime.js",
+    "line_number": 147,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${first}",
+      "'/finite'"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${first}",
+    "unresolved_parameters": [
+      "first"
+    ]
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 87,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "a"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "a",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 87,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "b"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "b",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 108,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "empty"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "empty",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 112,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "error"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "error",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 114,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "pending"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "pending",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 121,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "explicit-close"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "explicit-close",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lifecycle-regression.js",
+    "file_path": "test/lifecycle-regression.js",
+    "line_number": 125,
+    "parent_function_name": "main",
+    "call_arguments": [
+      "crash"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "crash",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "linux-packaged-smoke.js",
+    "file_path": "test/linux-packaged-smoke.js",
+    "line_number": 114,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "http://127.0.0.1:${server.address().port}/${route}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${server.address().port}/${route}",
+    "unresolved_parameters": [
+      "server.address().port",
+      "route"
+    ]
+  },
+  {
+    "file_name": "linux-packaged-smoke.js",
+    "file_path": "test/linux-packaged-smoke.js",
+    "line_number": 119,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "http://127.0.0.1:${server.address().port}/default",
+      "{ method: 'POST', body: '{invalid', }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${server.address().port}/default",
+    "unresolved_parameters": [
+      "server.address().port"
+    ]
+  },
+  {
+    "file_name": "recording-endurance.js",
+    "file_path": "test/recording-endurance.js",
+    "line_number": 66,
+    "parent_function_name": "recordingFixture.recorder.ondataavailable",
+    "call_arguments": [
+      "/chunk/${name}",
+      "{ method: 'POST', body: event.data }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/chunk/${name}",
+    "unresolved_parameters": [
+      "name"
+    ]
+  },
+  {
+    "file_name": "recording-endurance.js",
+    "file_path": "test/recording-endurance.js",
+    "line_number": 78,
+    "parent_function_name": "recordingFixture.recorder.onstop",
+    "call_arguments": [
+      "/done/${name}",
+      "{ method: 'POST', body: JSON.stringify(result) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/done/${name}",
+    "unresolved_parameters": [
+      "name"
+    ]
+  },
+  {
+    "file_name": "window-reuse-runtime.js",
+    "file_path": "test/window-reuse-runtime.js",
+    "line_number": 69,
+    "parent_function_name": "active",
+    "call_arguments": [
+      "${base}/state"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}/state",
+    "unresolved_parameters": [
+      "base"
+    ]
+  },
+  {
+    "file_name": "windows-packaged-workflows.js",
+    "file_path": "test/windows-packaged-workflows.js",
+    "line_number": 71,
+    "parent_function_name": "rendererFixture.post",
+    "call_arguments": [
+      "/report/${key}",
+      "{ method: 'POST', body: JSON.stringify(value) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/report/${key}",
+    "unresolved_parameters": [
+      "key"
+    ]
+  },
+  {
+    "file_name": "windows-packaged-workflows.js",
+    "file_path": "test/windows-packaged-workflows.js",
+    "line_number": 86,
+    "parent_function_name": "rendererFixture",
+    "call_arguments": [
+      "/command/${role}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/command/${role}",
+    "unresolved_parameters": [
+      "role"
+    ]
+  }
+]

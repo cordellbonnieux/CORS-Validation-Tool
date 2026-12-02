@@ -1,0 +1,47 @@
+[
+  {
+    "file_name": "update_instance_rankings.js",
+    "file_path": "scripts/update_instance_rankings.js",
+    "line_number": 22,
+    "parent_function_name": "fetchMonthlyActiveUsers",
+    "call_arguments": [
+      "https://${host}/api/v3/site",
+      "{ headers: { accept: \"application/json\" }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://${host}/api/v3/site",
+    "unresolved_parameters": [
+      "host"
+    ]
+  },
+  {
+    "file_name": "app.ts",
+    "file_path": "src/services/app.ts",
+    "line_number": 27,
+    "parent_function_name": "getConfig",
+    "call_arguments": [
+      "/_config"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/_config",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "lemmyverse.ts",
+    "file_path": "src/services/lemmyverse.ts",
+    "line_number": 28,
+    "parent_function_name": "getFullList",
+    "call_arguments": [
+      "https://data.lemmyverse.net/data/instance.full.json"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://data.lemmyverse.net/data/instance.full.json",
+    "unresolved_parameters": []
+  }
+]

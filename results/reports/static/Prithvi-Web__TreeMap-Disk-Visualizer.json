@@ -1,0 +1,284 @@
+[
+  {
+    "file_name": "fetchGdu.js",
+    "file_path": "scripts/fetchGdu.js",
+    "line_number": 48,
+    "parent_function_name": "download",
+    "call_arguments": [
+      "${url}",
+      "{ redirect: 'follow' }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "oauth.ts",
+    "file_path": "src/services/cloud/oauth.ts",
+    "line_number": 222,
+    "parent_function_name": "exchangeCode",
+    "call_arguments": [
+      "${pending.tokenUrl}",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), signal: AbortSignal.timeout(20_000), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${pending.tokenUrl}",
+    "unresolved_parameters": [
+      "pending.tokenUrl"
+    ]
+  },
+  {
+    "file_name": "oauth.ts",
+    "file_path": "src/services/cloud/oauth.ts",
+    "line_number": 267,
+    "parent_function_name": "freshAccessToken",
+    "call_arguments": [
+      "${tokenUrl}",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), signal: AbortSignal.timeout(20_000), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${tokenUrl}",
+    "unresolved_parameters": [
+      "tokenUrl"
+    ]
+  },
+  {
+    "file_name": "providers.ts",
+    "file_path": "src/services/cloud/providers.ts",
+    "line_number": 67,
+    "parent_function_name": "apiJson",
+    "call_arguments": [
+      "${url}",
+      "{ ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "005-fx-liquid-goo.js",
+    "file_path": "src/ui/app/005-fx-liquid-goo.js",
+    "line_number": 931,
+    "parent_function_name": "api",
+    "call_arguments": [
+      "${url}",
+      "options"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "capsuleAfterTrash.test.ts",
+    "file_path": "tests/capsuleAfterTrash.test.ts",
+    "line_number": 923,
+    "parent_function_name": "overHttp",
+    "call_arguments": [
+      "http://127.0.0.1:${(server.address() as AddressInfo).port}${url}",
+      "{ method }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${(server.address() as AddressInfo).port}${url}",
+    "unresolved_parameters": [
+      "(server.address() as AddressInfo).port",
+      "url"
+    ]
+  },
+  {
+    "file_name": "disarmedMachine.ts",
+    "file_path": "tests/fixtures/disarmedMachine.ts",
+    "line_number": 54,
+    "parent_function_name": "disarmTheMachine",
+    "call_arguments": [
+      "http://127.0.0.1:9/"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:9/",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "indexJobs.ts",
+    "file_path": "tests/fixtures/indexJobs.ts",
+    "line_number": 25,
+    "parent_function_name": "apiCall",
+    "call_arguments": [
+      "${base}${url}",
+      "{ method, headers: body === undefined ? {} : { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}${url}",
+    "unresolved_parameters": [
+      "base",
+      "url"
+    ]
+  },
+  {
+    "file_name": "gitScanner.test.ts",
+    "file_path": "tests/gitScanner.test.ts",
+    "line_number": 229,
+    "parent_function_name": "post",
+    "call_arguments": [
+      "http://127.0.0.1:${String(port)}/api/git/gc",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: p, confirm: true }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${String(port)}/api/git/gc",
+    "unresolved_parameters": [
+      "String(port)"
+    ]
+  },
+  {
+    "file_name": "gitScanner.test.ts",
+    "file_path": "tests/gitScanner.test.ts",
+    "line_number": 285,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "http://127.0.0.1:${String(port)}/api/git/gc",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: repo, confirm: true }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${String(port)}/api/git/gc",
+    "unresolved_parameters": [
+      "String(port)"
+    ]
+  },
+  {
+    "file_name": "indexBuildRoot.test.ts",
+    "file_path": "tests/indexBuildRoot.test.ts",
+    "line_number": 170,
+    "parent_function_name": "get",
+    "call_arguments": [
+      "${base}${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}${url}",
+    "unresolved_parameters": [
+      "base",
+      "url"
+    ]
+  },
+  {
+    "file_name": "indexCapAside.test.ts",
+    "file_path": "tests/indexCapAside.test.ts",
+    "line_number": 250,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [
+      "${base}/api/index/${String(started.json.jobId)}/progress"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}/api/index/${String(started.json.jobId)}/progress",
+    "unresolved_parameters": [
+      "base",
+      "String(started.json.jobId)"
+    ]
+  },
+  {
+    "file_name": "indexReaders.test.ts",
+    "file_path": "tests/indexReaders.test.ts",
+    "line_number": 133,
+    "parent_function_name": "get",
+    "call_arguments": [
+      "${base}${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}${url}",
+    "unresolved_parameters": [
+      "base",
+      "url"
+    ]
+  },
+  {
+    "file_name": "mapViewHunt.test.ts",
+    "file_path": "tests/mapViewHunt.test.ts",
+    "line_number": 472,
+    "parent_function_name": "<anonymous>",
+    "call_arguments": [],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "scanMftMode.test.ts",
+    "file_path": "tests/scanMftMode.test.ts",
+    "line_number": 178,
+    "parent_function_name": "post",
+    "call_arguments": [
+      "http://127.0.0.1:${port}/api/scan?wait=true&waitMs=20000",
+      "{ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://127.0.0.1:${port}/api/scan?wait=true&waitMs=20000",
+    "unresolved_parameters": [
+      "port"
+    ]
+  },
+  {
+    "file_name": "shellIntegration.test.ts",
+    "file_path": "tests/shellIntegration.test.ts",
+    "line_number": 411,
+    "parent_function_name": "get",
+    "call_arguments": [
+      "${base}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}",
+    "unresolved_parameters": [
+      "base"
+    ]
+  },
+  {
+    "file_name": "shellIntegration.test.ts",
+    "file_path": "tests/shellIntegration.test.ts",
+    "line_number": 413,
+    "parent_function_name": "post",
+    "call_arguments": [
+      "${base}",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ install }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${base}",
+    "unresolved_parameters": [
+      "base"
+    ]
+  }
+]

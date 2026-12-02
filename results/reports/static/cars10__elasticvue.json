@@ -1,0 +1,16 @@
+[
+  {
+    "file_name": "PredefinedClusters.ts",
+    "file_path": "src/composables/components/predefinedclusters/PredefinedClusters.ts",
+    "line_number": 25,
+    "parent_function_name": "loadPredefinedClusters",
+    "call_arguments": [
+      "/api/default_clusters.json"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/default_clusters.json",
+    "unresolved_parameters": []
+  }
+]

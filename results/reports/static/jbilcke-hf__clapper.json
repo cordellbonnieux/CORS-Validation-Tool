@@ -1,0 +1,450 @@
+[
+  {
+    "file_name": "callCogVideoX.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/bigmodel/callCogVideoX.ts",
+    "line_number": 25,
+    "parent_function_name": "callCogVideoX",
+    "call_arguments": [
+      "https://open.bigmodel.cn/api/paas/v4/videos/generations",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/videos/generations",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "callCogVideoX.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/bigmodel/callCogVideoX.ts",
+    "line_number": 42,
+    "parent_function_name": "callCogVideoX",
+    "call_arguments": [
+      "https://open.bigmodel.cn/api/paas/v4/async-result/${id}",
+      "{ method: 'GET', headers: headers, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4/async-result/${id}",
+    "unresolved_parameters": [
+      "id"
+    ]
+  },
+  {
+    "file_name": "index.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/comfy-comfyicu/index.ts",
+    "line_number": 57,
+    "parent_function_name": "resolveSegment",
+    "call_arguments": [
+      "https://comfy.icu/api/v1/workflows//runs",
+      "{ headers: { accept: 'application/json', 'content-type': 'application/json', authorization: `Bearer ${request.settings.comfyIcuApiKey}`, }, body: JSON.stringify(payload), method: 'POST', }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://comfy.icu/api/v1/workflows//runs",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "createHotshotVideo.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/hotshot/createHotshotVideo.ts",
+    "line_number": 26,
+    "parent_function_name": "createHotshotVideo",
+    "call_arguments": [
+      "https://hotshot.co/api/v1/text-to-video/generate",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://hotshot.co/api/v1/text-to-video/generate",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "callCreateImage.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/letzai/callCreateImage.ts",
+    "line_number": 20,
+    "parent_function_name": "callCreateImage",
+    "call_arguments": [
+      "https://api.letz.ai/images",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.letz.ai/images",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "createKlingVideo.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/kling/createKlingVideo.ts",
+    "line_number": 24,
+    "parent_function_name": "createKlingVideo",
+    "call_arguments": [
+      "https://api.piapi.ai/api/kling/v1/video",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/api/kling/v1/video",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "fetchKlingVideoResult.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/kling/fetchKlingVideoResult.ts",
+    "line_number": 20,
+    "parent_function_name": "fetchKlingVideoResult",
+    "call_arguments": [
+      "https://api.piapi.ai/api/kling/v1/video/${taskId}",
+      "{ method: 'GET', headers: headers, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/api/kling/v1/video/${taskId}",
+    "unresolved_parameters": [
+      "taskId"
+    ]
+  },
+  {
+    "file_name": "createDreamMachineVideo.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/lumalabs/createDreamMachineVideo.ts",
+    "line_number": 21,
+    "parent_function_name": "createDreamMachineVideo",
+    "call_arguments": [
+      "https://api.piapi.ai/api/luma/v1/video",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/api/luma/v1/video",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "fetchDreamMachineVideoResult.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/lumalabs/fetchDreamMachineVideoResult.ts",
+    "line_number": 20,
+    "parent_function_name": "fetchDreamMachineVideoResult",
+    "call_arguments": [
+      "https://api.piapi.ai/api/luma/v1/video/${taskId}",
+      "{ method: 'GET', headers: headers, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/api/luma/v1/video/${taskId}",
+    "unresolved_parameters": [
+      "taskId"
+    ]
+  },
+  {
+    "file_name": "createMidjourneyImage.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/midjourney/createMidjourneyImage.ts",
+    "line_number": 21,
+    "parent_function_name": "createMidjourneyImage",
+    "call_arguments": [
+      "https://api.piapi.ai/mj/v2/imagine",
+      "{ method: 'POST', headers: headers, body: JSON.stringify(params), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/mj/v2/imagine",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "fetchMidjourneyResult.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/piapi/midjourney/fetchMidjourneyResult.ts",
+    "line_number": 21,
+    "parent_function_name": "fetchMidjourneyResult",
+    "call_arguments": [
+      "https://api.piapi.ai/mj/v2/fetch",
+      "{ method: 'POST', headers: headers, body: JSON.stringify({ task_id: taskId }), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.piapi.ai/mj/v2/fetch",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "generateImage.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/stabilityai/generateImage.ts",
+    "line_number": 63,
+    "parent_function_name": "generateImage",
+    "call_arguments": [
+      "https://api.stability.ai/v2beta/${request.settings.imageGenerationWorkflow.data}",
+      "{ method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, Accept: 'image/*', }, body, cache: 'no-store', }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.stability.ai/v2beta/${request.settings.imageGenerationWorkflow.data}",
+    "unresolved_parameters": [
+      "request.settings.imageGenerationWorkflow.data"
+    ]
+  },
+  {
+    "file_name": "generateVideo.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/stabilityai/generateVideo.ts",
+    "line_number": 74,
+    "parent_function_name": "generateVideo",
+    "call_arguments": [
+      "https://api.stability.ai/v2beta/image-to-video",
+      "{ method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, }, body, cache: 'no-store', }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.stability.ai/v2beta/image-to-video",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "generateVideo.ts",
+    "file_path": "packages/app/src/app/api/resolve/providers/stabilityai/generateVideo.ts",
+    "line_number": 145,
+    "parent_function_name": "pollGenerationResult.intervalId",
+    "call_arguments": [
+      "https://api.stability.ai/v2beta/image-to-video/result/${generationId}",
+      "{ method: 'GET', headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json; type=video/mp4', // Use 'video/*' to receive raw bytes }, cache: 'no-store', }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://api.stability.ai/v2beta/image-to-video/result/${generationId}",
+    "unresolved_parameters": [
+      "generationId"
+    ]
+  },
+  {
+    "file_name": "getSpaceStatus.ts",
+    "file_path": "packages/app/src/lib/hf/getSpaceStatus.ts",
+    "line_number": 17,
+    "parent_function_name": "getSpaceStatus",
+    "call_arguments": [
+      "https://huggingface.co/api/spaces/${ownerAndId}",
+      "{ method: 'GET', headers: { Authorization: `Bearer ${apiKey}`, }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "https://huggingface.co/api/spaces/${ownerAndId}",
+    "unresolved_parameters": [
+      "ownerAndId"
+    ]
+  },
+  {
+    "file_name": "fetchContentToBase64.ts",
+    "file_path": "packages/app/src/lib/utils/fetchContentToBase64.ts",
+    "line_number": 4,
+    "parent_function_name": "fetchContentToBase64",
+    "call_arguments": [
+      "${url}",
+      "{ method: 'GET', headers: { 'Content-Type': 'application/json', }, cache: 'no-store', // we can also use this (see https://vercel.com/blog/vercel-cache-api-nextjs-cache) // next: { revalidate: 1 } }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "resolve.ts",
+    "file_path": "packages/app/src/services/api/resolve.ts",
+    "line_number": 94,
+    "parent_function_name": "resolve",
+    "call_arguments": [
+      "/api/resolve",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json', }, body: JSON.stringify(request), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/resolve",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "askAssistant.ts",
+    "file_path": "packages/app/src/services/assistant/askAssistant.ts",
+    "line_number": 5,
+    "parent_function_name": "askAssistant",
+    "call_arguments": [
+      "/api/assistant",
+      "{ method: 'POST', headers: { 'Content-Type': 'application/json', }, body: JSON.stringify(request), }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/assistant",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "useIO.ts",
+    "file_path": "packages/app/src/services/io/useIO.ts",
+    "line_number": 353,
+    "parent_function_name": "useIO.openScreenplayUrl",
+    "call_arguments": [
+      "${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "useIO.ts",
+    "file_path": "packages/app/src/services/io/useIO.ts",
+    "line_number": 433,
+    "parent_function_name": "useIO.openClapUrl",
+    "call_arguments": [
+      "${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "fetchAndRun.ts",
+    "file_path": "packages/app/src/services/plugins/fetchAndRun.ts",
+    "line_number": 13,
+    "parent_function_name": "fetchAndRun",
+    "call_arguments": [
+      "${jsCodeUrl}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${jsCodeUrl}",
+    "unresolved_parameters": [
+      "jsCodeUrl"
+    ]
+  },
+  {
+    "file_name": "loadAgeAndGenderDataset.ts",
+    "file_path": "packages/broadway/src/analysis/loadAgeAndGenderDataset.ts",
+    "line_number": 60,
+    "parent_function_name": "loadAgeGenderNameStats",
+    "call_arguments": [
+      "${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "fetchClap.ts",
+    "file_path": "packages/clap/src/io/fetchClap.ts",
+    "line_number": 18,
+    "parent_function_name": "fetchClap",
+    "call_arguments": [
+      "${url}",
+      "{ method, headers, body, cache, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  },
+  {
+    "file_name": "parseClap.ts",
+    "file_path": "packages/clap/src/io/parseClap.ts",
+    "line_number": 96,
+    "parent_function_name": "parseClap",
+    "call_arguments": [
+      "${stringOrBlob}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${stringOrBlob}",
+    "unresolved_parameters": [
+      "stringOrBlob"
+    ]
+  },
+  {
+    "file_name": "exportClapToVideo.ts",
+    "file_path": "packages/client/src/api/exportClapToVideo.ts",
+    "line_number": 43,
+    "parent_function_name": "exportClapToVideo",
+    "call_arguments": [
+      "${aitubeApiUrl}export?${queryString.stringify(params)}",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/x-gzip\", ...hasToken && { \"Authorization\": `Bearer ${token}` } }, body: await serializeClap(clap), cache: \"no-store\", }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${aitubeApiUrl}export?${queryString.stringify(params)}",
+    "unresolved_parameters": [
+      "aitubeApiUrl",
+      "queryString.stringify(params)"
+    ]
+  },
+  {
+    "file_name": "downloadFileAsBase64.ts",
+    "file_path": "packages/io/src/fetch/downloadFileAsBase64.ts",
+    "line_number": 7,
+    "parent_function_name": "downloadFileAsBase64",
+    "call_arguments": [
+      "${remoteUrl}",
+      "{ // signal: controller.signal }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${remoteUrl}",
+    "unresolved_parameters": [
+      "remoteUrl"
+    ]
+  },
+  {
+    "file_name": "readLocalOrRemotePlainText.ts",
+    "file_path": "packages/io/src/read/readLocalOrRemotePlainText.ts",
+    "line_number": 7,
+    "parent_function_name": "readLocalOrRemotePlainText",
+    "call_arguments": [
+      "${input}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${input}",
+    "unresolved_parameters": [
+      "input"
+    ]
+  },
+  {
+    "file_name": "Waveform.tsx",
+    "file_path": "packages/timeline/src/components/cells/Waveform.tsx",
+    "line_number": 125,
+    "parent_function_name": "Waveform",
+    "call_arguments": [
+      "${segment.assetUrl}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${segment.assetUrl}",
+    "unresolved_parameters": [
+      "segment.assetUrl"
+    ]
+  }
+]

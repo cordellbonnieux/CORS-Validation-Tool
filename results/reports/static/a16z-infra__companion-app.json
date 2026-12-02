@@ -1,0 +1,52 @@
+[
+  {
+    "file_name": "route.ts",
+    "file_path": "src/app/api/steamship/route.ts",
+    "line_number": 91,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "${agentUrl}",
+      "{ method: \"POST\", headers: { \"Content-Type\": \"application/json\", \"Authorization\": `Bearer ${process.env.STEAMSHIP_API_KEY}` }, body: JSON.stringify({ question: prompt, chat_session_id: chatSessionId }) }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${agentUrl}",
+    "unresolved_parameters": [
+      "agentUrl"
+    ]
+  },
+  {
+    "file_name": "route.ts",
+    "file_path": "src/app/api/text/route.ts",
+    "line_number": 75,
+    "parent_function_name": "POST",
+    "call_arguments": [
+      "${serverUrl}/api/${companionModel}",
+      "{ body: JSON.stringify({ prompt, isText: true, userId: users[0].id, userName: users[0].firstName, }), method: \"POST\", headers: { \"Content-Type\": \"application/json\", name: companionName }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${serverUrl}/api/${companionModel}",
+    "unresolved_parameters": [
+      "serverUrl",
+      "companionModel"
+    ]
+  },
+  {
+    "file_name": "TextToImgModal.tsx",
+    "file_path": "src/components/TextToImgModal.tsx",
+    "line_number": 21,
+    "parent_function_name": "TextToImgModal.onSubmit",
+    "call_arguments": [
+      "/api/txt2img",
+      "{ method: \"POST\", body: JSON.stringify({ prompt: e.target.value, }), headers: { \"Content-Type\": \"application/json\", }, }"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/api/txt2img",
+    "unresolved_parameters": []
+  }
+]

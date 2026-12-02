@@ -1,0 +1,111 @@
+[
+  {
+    "file_name": "client.ts",
+    "file_path": "perf/client.ts",
+    "line_number": 60,
+    "parent_function_name": "recordingFetch",
+    "call_arguments": [
+      "${input}",
+      "init as RequestInit"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${input}",
+    "unresolved_parameters": [
+      "input"
+    ]
+  },
+  {
+    "file_name": "client.ts",
+    "file_path": "perf/client.ts",
+    "line_number": 123,
+    "parent_function_name": "waitForApp",
+    "call_arguments": [
+      "http://localhost:3100/api/health/readiness"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "http://localhost:3100/api/health/readiness",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "sw.js",
+    "file_path": "public/sw.js",
+    "line_number": 72,
+    "parent_function_name": "cacheFirst",
+    "call_arguments": [
+      "${request}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${request}",
+    "unresolved_parameters": [
+      "request"
+    ]
+  },
+  {
+    "file_name": "sw.js",
+    "file_path": "public/sw.js",
+    "line_number": 81,
+    "parent_function_name": "staleWhileRevalidate",
+    "call_arguments": [
+      "${request}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${request}",
+    "unresolved_parameters": [
+      "request"
+    ]
+  },
+  {
+    "file_name": "sw.js",
+    "file_path": "public/sw.js",
+    "line_number": 94,
+    "parent_function_name": "networkFirst",
+    "call_arguments": [
+      "${request}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${request}",
+    "unresolved_parameters": [
+      "request"
+    ]
+  },
+  {
+    "file_name": "share-qr-code-dialog.tsx",
+    "file_path": "src/components/share-qr-code-dialog.tsx",
+    "line_number": 31,
+    "parent_function_name": "ShareQrCodeDialog.loadLogo",
+    "call_arguments": [
+      "/logo/192x192.png"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "/logo/192x192.png",
+    "unresolved_parameters": []
+  },
+  {
+    "file_name": "hooks.ts",
+    "file_path": "src/lib/hooks.ts",
+    "line_number": 79,
+    "parent_function_name": "fetcher",
+    "call_arguments": [
+      "${url}"
+    ],
+    "expected_props": [],
+    "response_message": "",
+    "response_props": [],
+    "endpoint": "${url}",
+    "unresolved_parameters": [
+      "url"
+    ]
+  }
+]
