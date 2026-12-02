@@ -47,7 +47,9 @@ component, formatting, style, styling, insert
 
 \section{Introduction}
 \label{sec:introduction}
-For JavaScript (JS) and Typescript (TS) applications, \verb|fetch()| requests can fail because an application’s request data may not match the server’s data policies. These data mismatches can lead to errors that may not be found until runtime; this leaves developers to determine whether a correction requires changes to the client, server, or deployment configuration. Therefore, we propose a tool that will search an application’s JS/TS files for functions containing \verb|fetch()| calls. The tool will attempt \verb|fetch()| calls and log the responses for each. If the \verb|fetch()| call’s promise returns successfully the tool will then analyze the function and the returned data. If any properties go unused, or if the function expects properties which aren’t present, then this will also be logged. 
+In browser applications written in JavaScript (JS) or TypeScript (TS), cross-origin \verb|fetch()| calls can fail when the server's Cross-Origin Resource Sharing (CORS) policy does not permit the request. A server can return HTTP 200 while the browser still prevents the application from reading the response. Developers often encounter these failures at runtime and must determine whether to change the client, the server, or the deployment configuration.
+
+We present the Static Fetch Validation Tool, which scans an application's JS and TS files for \verb|fetch()| calls and attempts to resolve their endpoints. Given the application page URL and any required request inputs, the tool replays selected calls using HTTPX. It uses the request settings and observed response headers to classify CORS outcomes and links each result to the original source file and line number. Inferring which JSON properties the client expects and checking them against the response are left for future work.
 
 \section{Existing Works}
 \label{sec:existing-works}
@@ -58,40 +60,65 @@ Prior work on responses is touched on by several sources. Huang et al. ~\cite{hu
 Habib et al. ~\cite{habib} approached data compatibility through JSON subschema checking, which can identify structural mismatches before a finalized JSON value is available. Our approach examines the same compatibility question at the point where a JavaScript client receives a live response. It analyzes client files across a project directory, identifies \verb|fetch()| requests, and infers the properties and types that the client expects. For requests that succeed, it compares those expectations with the returned JSON and reports missing properties or type mismatches. Which is how the client code supplies the response expectations even when the API documentation is unavailable.
 
 \section{Methodology}
-Given a directory with sufficient user access, the Static Fetch Validation Tool will be a Python program that parses .js, .ts, .jsx, and .tsx files for functions containing \verb|fetch()| calls. It will request access from the developer to read any related environment variables. The Python program will store each \verb|fetch()| call, its respective arguments and argument values, and its source file and line number. 
+Given a project directory, the Static Fetch Validation Tool uses Tree-sitter to parse JavaScript and TypeScript files and locate \verb|fetch()| calls. It records each call's relative file path, line number, enclosing function when available, endpoint expression, and request arguments. It attempts to resolve the endpoint from source code and any values available in the project's \verb|.env| and \verb|.env.local| files.
 
-The program will then iterate through stored \verb|fetch()| calls and simulate each with httpx.py. It will record a comparison of the data expected in the caller function and the real response. Responses that generate errors will be highlighted with their corresponding callsite file name and line number. If the response is not an error, the tool will compare the received data and the calling function. If the calling function expects properties not contained in the response, the tool will also highlight that as an error. \\ \\
+The program then replays calls using HTTPX. The developer supplies the application page URL, which the tool uses to determine the origin and resolve relative endpoints. The developer can also supply missing endpoint values and request options. The tool records the HTTP response or request failure, classifies the CORS outcome, and reports the result alongside the original call location.
 
-JSON Log Structure (for each fetch call):
+JSON Log Structure (selected fields from an example replay)
 \begin{verbatim}
 {
-	Filename
-    Line called
-    Containing function name
-    Fetch call endpoint (url)
-    Fetch call arguments
-    Response status/message
-    Expected props that were not there
-    Unused props (from fetch response)
+    "source": {
+        "file_path": "src/api.ts",
+        "line_number": 12,
+        "parent_function_name": "loadItems",
+        "endpoint": "/api/items",
+        "call_arguments": ["/api/items"]
+    },
+    "execution": {
+        "requested_url": "http://localhost:8000/api/items",
+        "origin": "http://localhost:8000",
+        "method": "GET",
+        "completed": true,
+        "status": 200
+    },
+    "findings": [],
+    "cors_outcome": {
+        "code": "pass",
+        "title": "Pass",
+        "description": "No CORS block was detected."
+    },
+    "property_validation": "not_checked"
 }
 \end{verbatim}
 
-
-
-
-For each fetch call, perform the call with the stored arguments and their values:
+For each selected call, the tool follows this procedure
 \begin{verbatim}
-If response is an error: 
-  Log the error message
-Else if response is valid:
-  If all data is consumed:
-    If caller function does not expect any non present properties:
-      Remove this fetch from the log (valid error free fetch call)
-    Else if the caller function does expect properties that aren't there:
-      Log that the function expects properties that are not supplied
-  Else:
-    Log that data went unused, i.e. the server is over-serving the application
+Resolve the endpoint and obtain request options where needed
+If required inputs are unavailable:
+    Skip the call or report an input error
+Otherwise:
+    Replay the request with HTTPX
+    Record any request failure or HTTP error
+    Classify the CORS outcome
+    Report the result with its source location
 \end{verbatim}
+
+\subsection{Call Detection and Endpoint Resolution}
+
+Given a project directory, the Python prototype parses \verb|.js|, \verb|.jsx|, \verb|.mjs|, \verb|.cjs|, \verb|.ts|, and \verb|.tsx| files. It skips TypeScript declaration files and selected directories such as \verb|node_modules| and \verb|dist|. The extractor recognizes calls written as \verb|fetch()|, \verb|window.fetch()|, \verb|globalThis.fetch()|, and \verb|self.fetch()|, including calls at the module level. Other request APIs such as \verb|XMLHttpRequest| are outside the scope of this study.
+
+The extractor attempts to resolve the first argument using literals, template strings, supported constant expressions, and environment values. It preserves additional arguments as source text. When an endpoint depends on a value the extractor cannot resolve, interactive mode prompts the developer to supply it or skip the call. In targeted mode, the developer can provide an endpoint override and a JSON file containing the request options.
+
+\subsection{HTTP Replay and CORS Classification}
+
+The tool sends the reconstructed request to the resolved endpoint using HTTPX. It issues an \verb|OPTIONS| preflight when its rules require one and follows redirects. The validator reports incomplete requests separately from HTTP responses with status codes of 400 or higher. It also uses the observed headers and request settings to classify CORS outcomes, such as a disallowed origin, a failed preflight, or restricted response headers. The CORS classification is recorded separately from the HTTP status.
+
+The response-property validator can compare top-level keys in a JSON object against a supplied list of expected keys. The current extractor does not infer this list from the calling function, so the command-line workflow records property validation as \verb|not_checked|. Inferring nested property paths, distinguishing guarded reads, and determining which returned fields the client uses are left for future work.
+
+\subsection{CORS Detection and Classification - Cordell}
+
+\subsection{Reporting}
+
 
 \section{Prepare Your Paper Before Styling}
 Before you begin to format your paper, first write and save the content as a 
